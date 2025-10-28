@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: a290ec14106487946906d7be7e7b9c32
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Scripts/Editor/GameController/D3PanelBestScoreEditor.cs
+  uploadId: 803158

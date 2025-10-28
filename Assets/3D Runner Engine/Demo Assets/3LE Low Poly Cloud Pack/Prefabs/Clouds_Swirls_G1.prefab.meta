@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b94cc7cff6b6e2645a5e7c1ce686314b
+timeCreated: 1466988731
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Demo Assets/3LE Low Poly Cloud Pack/Prefabs/Clouds_Swirls_G1.prefab
+  uploadId: 803158

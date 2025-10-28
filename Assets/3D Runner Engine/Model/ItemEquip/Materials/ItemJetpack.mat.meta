@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 6af86ecf424da0d4f9c06150257cacb6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/ItemEquip/Materials/ItemJetpack.mat
+  uploadId: 803158

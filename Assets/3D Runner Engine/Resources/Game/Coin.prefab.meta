@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 35f11af61c822684d8d0ffae9bd06a9f
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/Coin.prefab
+  uploadId: 803158

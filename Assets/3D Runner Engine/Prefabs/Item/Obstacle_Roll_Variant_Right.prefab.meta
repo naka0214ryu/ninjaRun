@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b38dd4dbca2618947892ce1f9c945113
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Item/Obstacle_Roll_Variant_Right.prefab
+  uploadId: 803158

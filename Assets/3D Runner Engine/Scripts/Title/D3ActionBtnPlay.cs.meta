@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: e4fc5ff794f9bec4abe90dab7f0419e1
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Scripts/Title/D3ActionBtnPlay.cs
+  uploadId: 803158

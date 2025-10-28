@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a70d26ae1a6f0054aa7a9b42c9c7aa33
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/VisualizeSettings/LayerAppear [VS].anim
+  uploadId: 803158

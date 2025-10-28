@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 56296a76bb40cfb4f8e703ba360be13b
+timeCreated: 1457690345
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/EffectInGame/Materials/ExplosionMini01-Flame.mat
+  uploadId: 803158

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 88beee73f95a6f44e94123f6e667fe01
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/PlayerView.prefab
+  uploadId: 803158

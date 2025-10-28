@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e6af9c102b4cfd9418392cfbc3f84b74
+timeCreated: 1457690255
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/EffectInGame/Materials/ExplosionMini01-Default.mat
+  uploadId: 803158

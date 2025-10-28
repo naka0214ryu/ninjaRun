@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ffd6f74533c0ca047b8509f2617ee9ea
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/PowerUp/Prefabs/PowerUpContainerGreen.controller
+  uploadId: 803158

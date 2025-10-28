@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8739ec0bb288694438dd62698df9ac9f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Item/CoinRocket.prefab
+  uploadId: 803158

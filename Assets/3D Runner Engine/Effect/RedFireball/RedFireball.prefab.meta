@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d386da6dce3ffa141ad223a469a68702
+timeCreated: 1499307235
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/RedFireball/RedFireball.prefab
+  uploadId: 803158

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 95ea0a382a7781b4999a36eeb7f59de2
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/Car.prefab
+  uploadId: 803158

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 5c7a5096b4a6bb44889bac1225a0776c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Obstacle/Materials/Tx_Bridge.mat
+  uploadId: 803158

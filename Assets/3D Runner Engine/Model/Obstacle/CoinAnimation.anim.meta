@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: f307a656f46c84cc08b188aead0a0cb1
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Obstacle/CoinAnimation.anim
+  uploadId: 803158

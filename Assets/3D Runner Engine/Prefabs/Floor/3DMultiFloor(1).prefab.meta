@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 38950d74537d0e846a0e23ca83b4e168
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Floor/3DMultiFloor(1).prefab
+  uploadId: 803158

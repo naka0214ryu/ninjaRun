@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 768aa4549a6e8c940b8e79343e10e88c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 50
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Scripts/Gameplay/D3WorldCurver.cs
+  uploadId: 803158

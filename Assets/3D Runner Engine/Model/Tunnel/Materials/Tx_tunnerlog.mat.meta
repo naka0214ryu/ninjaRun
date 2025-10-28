@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3af662e86efe975429e565b036cd9afd
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Tunnel/Materials/Tx_tunnerlog.mat
+  uploadId: 803158

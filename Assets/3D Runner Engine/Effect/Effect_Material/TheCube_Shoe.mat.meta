@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c2821b88628d24a49afa2fec8900a739
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/Effect_Material/TheCube_Shoe.mat
+  uploadId: 803158

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0564102f5245cb5428ab9f6a5a3bf362
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/ExitPanelBestScore.anim
+  uploadId: 803158

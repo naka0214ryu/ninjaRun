@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f952138330ed0934c8ed124a8053b3b6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Animations/Max/Materials/Max,Head, texture.mat
+  uploadId: 803158

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: eccfe4f7fe97c234cbd5763c27cd0e6f
+timeCreated: 1490236142
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/EffectExplosion/Materials/SpritesheetExplosion.mat
+  uploadId: 803158

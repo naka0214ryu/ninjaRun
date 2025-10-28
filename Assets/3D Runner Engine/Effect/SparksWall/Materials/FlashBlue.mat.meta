@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b839a07a137175646a21edfffd9da042
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/SparksWall/Materials/FlashBlue.mat
+  uploadId: 803158

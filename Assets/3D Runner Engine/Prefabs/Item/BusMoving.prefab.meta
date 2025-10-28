@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 80634b57e04361e42a770180e9838f8a
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Item/BusMoving.prefab
+  uploadId: 803158

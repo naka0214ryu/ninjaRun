@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e958d382d0544e0469862f88275de13f
+timeCreated: 1500913628
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/ItemEquip/Materials/HoverBoard2.mat
+  uploadId: 803158

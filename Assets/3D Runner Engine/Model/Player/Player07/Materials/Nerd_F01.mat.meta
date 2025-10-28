@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 067d25e34a11b44cd9a111f6c8cf2e2c
+timeCreated: 1477198534
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Player/Player07/Materials/Nerd_F01.mat
+  uploadId: 803158

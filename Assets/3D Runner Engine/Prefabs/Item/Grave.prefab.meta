@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: deb1dd20b0f6048bf964d75ccbfed363
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Item/Grave.prefab
+  uploadId: 803158

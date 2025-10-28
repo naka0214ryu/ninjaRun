@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 3ccdd09fd89664cec9477c0ea74cf35c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Scripts/Editor/Window/D3PaternWindowEditor.cs
+  uploadId: 803158

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c901f1195d786a94eb0a1a29e2219543
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/Prefebs/TheCube_Special.prefab
+  uploadId: 803158

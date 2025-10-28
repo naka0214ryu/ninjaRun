@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 96ca2e3e789122d49968ddd6a05fb028
+timeCreated: 1457693138
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/EffectInGame/Materials/ExplosionMini01-ShockWave.mat
+  uploadId: 803158

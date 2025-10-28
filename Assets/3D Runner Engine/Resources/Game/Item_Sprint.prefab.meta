@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: de28375533049434cab14a011b73603b
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/Item_Sprint.prefab
+  uploadId: 803158

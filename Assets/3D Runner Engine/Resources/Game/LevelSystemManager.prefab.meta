@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5c03604410a0c1d4486dc3d4c18150e3
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/LevelSystemManager.prefab
+  uploadId: 803158

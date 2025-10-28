@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b2afff4b5241a764fb37d1f56490be4d
+timeCreated: 1457689401
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/FlameColor01/Materials/FlameColor01-Default.mat
+  uploadId: 803158

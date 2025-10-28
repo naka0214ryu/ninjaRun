@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 167b7012533076c419ad2ad6f51a4c8a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Item/BoardUp_Long 2.prefab
+  uploadId: 803158

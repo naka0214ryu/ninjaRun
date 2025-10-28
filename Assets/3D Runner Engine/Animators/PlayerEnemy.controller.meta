@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 61bd7c4641c187f42a516f6209dd0fc0
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/PlayerEnemy.controller
+  uploadId: 803158

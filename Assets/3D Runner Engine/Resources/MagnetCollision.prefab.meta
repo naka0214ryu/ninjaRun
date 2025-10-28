@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 1d050c688bfc87844af24f7af3a5e1c0
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/MagnetCollision.prefab
+  uploadId: 803158

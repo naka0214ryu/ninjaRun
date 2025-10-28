@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 598c4cf364b981a4d8de65df53dace19
+timeCreated: 1476286798
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Player/Player01/Materials/Cos_F01_TEX.mat
+  uploadId: 803158

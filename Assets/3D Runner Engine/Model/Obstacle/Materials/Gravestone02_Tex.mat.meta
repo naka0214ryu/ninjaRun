@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 35fac65b9dc1a452bb9dd43801d8f2e0
+timeCreated: 1476283601
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Obstacle/Materials/Gravestone02_Tex.mat
+  uploadId: 803158

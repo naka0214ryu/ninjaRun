@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 00000000000000003000000000000000
+LibraryAssetImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: ProjectSettings/TagManager.asset
+  uploadId: 803158

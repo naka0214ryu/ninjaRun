@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: eb86a202b67b2fd428fd20f9808f2dad
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Character/PoliceStartEnemy.prefab
+  uploadId: 803158

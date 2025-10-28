@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: db1c3c5d71c4cea45982a2bfbf46abfa
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/Item_Special.prefab
+  uploadId: 803158

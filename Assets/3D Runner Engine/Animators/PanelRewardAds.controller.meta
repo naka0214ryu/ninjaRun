@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 687bb9fff0777944ca32d3dc6ef0c81a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/PanelRewardAds.controller
+  uploadId: 803158

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 289844f896fd77d458462033daf963c5
+timeCreated: 1476444343
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Player/Player04/Materials/Male_Mainchar_02.mat
+  uploadId: 803158

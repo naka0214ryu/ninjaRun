@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 2a4934e8093642e47ac826e673e01f83
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Floor/Materials/Road (3).mat
+  uploadId: 803158

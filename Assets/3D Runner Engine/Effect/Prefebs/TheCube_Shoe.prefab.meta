@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 241b9defa62a89a4faf15087a48adf6e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/Prefebs/TheCube_Shoe.prefab
+  uploadId: 803158

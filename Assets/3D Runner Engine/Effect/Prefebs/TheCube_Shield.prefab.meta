@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 6e0a7d0a17b47d146a0a97f7966e4c53
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/Prefebs/TheCube_Shield.prefab
+  uploadId: 803158

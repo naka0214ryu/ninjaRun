@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 21d066ca417561b4eb1db16c9bf966af
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/SparksWall/Materials/Flash.mat
+  uploadId: 803158

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d69469e715c928f4c9bd409df30ce5aa
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/EffectExplosion/ExplosionCollSkis.prefab
+  uploadId: 803158

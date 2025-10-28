@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 7cfda218f5c8216408ce5dd9aadc2a4b
+timeCreated: 1490757744
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Animations/Police/Materials/radiophone
+    texture.mat
+  uploadId: 803158

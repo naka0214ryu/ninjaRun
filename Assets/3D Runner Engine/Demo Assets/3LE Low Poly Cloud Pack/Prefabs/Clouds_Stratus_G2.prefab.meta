@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: bcea47ee6f529ae49bd4e17c7203013a
+timeCreated: 1466987261
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Demo Assets/3LE Low Poly Cloud Pack/Prefabs/Clouds_Stratus_G2.prefab
+  uploadId: 803158

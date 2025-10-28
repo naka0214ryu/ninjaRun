@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 572df7f6d66254b4d822da6dfc8b3d8b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/EnabledPanel.anim
+  uploadId: 803158

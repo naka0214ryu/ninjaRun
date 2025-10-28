@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 60b3e3cb6f77cbd46b4a92c9a0d96baa
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Demo Assets/New Gui/fx_circle_glow03.mat
+  uploadId: 803158

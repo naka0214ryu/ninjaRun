@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 72d3bf391b3584b4c98a702aa85b9a26
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/Tunnel_Long.prefab
+  uploadId: 803158

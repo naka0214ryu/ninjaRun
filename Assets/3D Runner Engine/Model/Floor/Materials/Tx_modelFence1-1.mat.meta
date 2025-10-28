@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b537f4dc17b7b494e98a0d41e8c959c1
+timeCreated: 1476362842
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Floor/Materials/Tx_modelFence1-1.mat
+  uploadId: 803158

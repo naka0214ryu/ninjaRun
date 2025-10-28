@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 5eb5df8a5ade548649bd3a437a74506c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Scripts/Gameplay/D3CalculateAngle.cs
+  uploadId: 803158

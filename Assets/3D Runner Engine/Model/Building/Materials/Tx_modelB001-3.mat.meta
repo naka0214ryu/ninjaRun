@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1557f1add63fd204aa950bf94b5251a9
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Building/Materials/Tx_modelB001-3.mat
+  uploadId: 803158

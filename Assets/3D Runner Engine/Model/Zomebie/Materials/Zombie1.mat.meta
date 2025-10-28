@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 72a5b33ad7f6fe3418ce6f7d7f8cd4e3
+timeCreated: 1476441070
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Zomebie/Materials/Zombie1.mat
+  uploadId: 803158

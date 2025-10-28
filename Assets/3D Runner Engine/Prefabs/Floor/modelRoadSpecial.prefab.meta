@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: ce959c8bdaf37104cbcfe8ac4af61830
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Floor/modelRoadSpecial.prefab
+  uploadId: 803158

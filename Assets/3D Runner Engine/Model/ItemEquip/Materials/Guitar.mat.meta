@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ef9ab9e81ddbfaa4bbfc43de56953bf2
+timeCreated: 1499081880
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/ItemEquip/Materials/Guitar.mat
+  uploadId: 803158

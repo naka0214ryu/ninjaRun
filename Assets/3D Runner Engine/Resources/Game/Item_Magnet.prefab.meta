@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 50719a2726d03e84faaa96ec21034127
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/Item_Magnet.prefab
+  uploadId: 803158

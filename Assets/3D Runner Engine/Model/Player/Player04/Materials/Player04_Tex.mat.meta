@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c91e71a9ab3dc4605bc5f5d2e8c7f27c
+timeCreated: 1476119227
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Player/Player04/Materials/Player04_Tex.mat
+  uploadId: 803158

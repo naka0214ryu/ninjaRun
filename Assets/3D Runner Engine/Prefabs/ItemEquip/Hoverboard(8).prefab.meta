@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c4523b81640276042b6668168b89d231
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/ItemEquip/Hoverboard(8).prefab
+  uploadId: 803158

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 743e44b3b9869c74c8166558267cc221
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Item/Barrier Variant 2.prefab
+  uploadId: 803158

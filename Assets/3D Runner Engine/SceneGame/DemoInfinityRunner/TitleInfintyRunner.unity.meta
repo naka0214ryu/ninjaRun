@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c5f2ead70fbc89744918098f0290fb49
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/SceneGame/DemoInfinityRunner/TitleInfintyRunner.unity
+  uploadId: 803158

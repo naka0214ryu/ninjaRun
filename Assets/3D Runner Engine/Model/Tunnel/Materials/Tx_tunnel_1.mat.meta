@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: da950f8e35e98c6479e5c28cd8a4aed4
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Tunnel/Materials/Tx_tunnel_1.mat
+  uploadId: 803158

@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 5b30e8957ca5c0c4eb9395dcc8f7a64d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Scripts/Gameplay/D3TitleScene.cs
+  uploadId: 803158

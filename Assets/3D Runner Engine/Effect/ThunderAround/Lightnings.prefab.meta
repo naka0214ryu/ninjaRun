@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: cc21867997ddc574388c3132b6758cb4
+timeCreated: 1497317741
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/ThunderAround/Lightnings.prefab
+  uploadId: 803158

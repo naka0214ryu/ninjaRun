@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 968a03be0853769499a70494640acbf4
+timeCreated: 1502422720
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/SparksWall/Materials/SparksWall.mat
+  uploadId: 803158

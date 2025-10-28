@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5a5d8390e2734b3488eb1ef31f634360
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/Game/WindowLevelSystem.prefab
+  uploadId: 803158

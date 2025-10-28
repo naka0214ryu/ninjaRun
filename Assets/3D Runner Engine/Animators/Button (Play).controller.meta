@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f23864a82b4388749bac571e67767bc2
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/Button (Play).controller
+  uploadId: 803158

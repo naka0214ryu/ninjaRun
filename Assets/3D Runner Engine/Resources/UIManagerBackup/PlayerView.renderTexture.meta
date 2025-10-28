@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0b4eb94c01186804789930eeb6f1d043
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/UIManagerBackup/PlayerView.renderTexture
+  uploadId: 803158

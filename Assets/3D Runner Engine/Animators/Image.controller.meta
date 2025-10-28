@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f448bb12e319255418f4cc0d4826488f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/Image.controller
+  uploadId: 803158

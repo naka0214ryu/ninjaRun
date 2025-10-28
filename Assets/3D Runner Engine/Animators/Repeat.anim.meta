@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 22242e82c4bdb6243b082be34a715ee6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/Repeat.anim
+  uploadId: 803158

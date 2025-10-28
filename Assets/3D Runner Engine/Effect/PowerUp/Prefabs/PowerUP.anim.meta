@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 5fd33e665b0b56845bf423bcd45c2015
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 7400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Effect/PowerUp/Prefabs/PowerUP.anim
+  uploadId: 803158

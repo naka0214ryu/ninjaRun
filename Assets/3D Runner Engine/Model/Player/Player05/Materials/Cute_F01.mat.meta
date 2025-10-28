@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b5b8f9c4292c14d919cd0ec1e1f7a80f
+timeCreated: 1476807021
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Model/Player/Player05/Materials/Cute_F01.mat
+  uploadId: 803158

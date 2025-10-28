@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e8fa89b219683b445b0df603c9253688
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Resources/UIManagerBackup/GUI_ManagerBack.prefab
+  uploadId: 803158

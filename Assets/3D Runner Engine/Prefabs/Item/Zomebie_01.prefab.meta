@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 66fc18b09a9600f4b9b9e4869b3857cd
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Prefabs/Item/Zomebie_01.prefab
+  uploadId: 803158

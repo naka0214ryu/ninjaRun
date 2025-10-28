@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c6e2f9c145cca1c49abac02306594b4b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 22100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 60326
+  packageName: Infinite Runner Engine 3D
+  packageVersion: 11.1
+  assetPath: Assets/3D Runner Engine/Animators/VisualizeSettings/VisualizeSettingsAnimator.overrideController
+  uploadId: 803158
