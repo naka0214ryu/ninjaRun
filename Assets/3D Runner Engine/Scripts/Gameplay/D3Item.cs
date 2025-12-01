@@ -376,12 +376,12 @@ public class D3Item : MonoBehaviour {
 
 
 	public float distanceZ = 1;
-	public bool ShowGizmo = true;
+	public bool ShowGizmo = false;
 
 #if UNITY_EDITOR
     void OnDrawGizmos()
     {
-		if (ShowGizmo)
+		if (false)
 		{
 			Gizmos.color =  colorPattern;
 			if (distanceZ > 2)

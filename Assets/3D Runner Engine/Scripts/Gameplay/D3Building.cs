@@ -53,10 +53,10 @@ public class D3Building : MonoBehaviour {
         }
     }
 
-    public bool ShowGizmo = true;
+    public bool ShowGizmo = false;
     void OnDrawGizmos()
     {
-        if (ShowGizmo)
+        if (false)
         {
             if (transform.rotation.y == 0)
             {
