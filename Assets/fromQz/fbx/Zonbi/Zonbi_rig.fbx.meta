@@ -22,7 +22,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -83,7 +83,342 @@ ModelImporter:
   humanDescription:
     serializedVersion: 3
     human: []
-    skeleton: []
+    skeleton:
+    - name: Zonbi_rig(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_grp
+      parentName: Zonbi_rig(Clone)
+      position: {x: -0, y: 0, z: 0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Hair_a
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Eye_a
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Head_a
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Arm_a_RightArm
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Arm_a_LeftArm
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Body_a
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Leg_a_LeftLeg
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: ZonbiA_Leg_a_RightLeg
+      parentName: ZonbiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_grp
+      parentName: Zonbi_rig(Clone)
+      position: {x: -0, y: 0, z: 0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_LeftArm_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_RightArm_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_Cloth_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_Body_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_Pants_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_LeftLeg_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_RightLeg_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_Rope_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_Scabbard_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_LeftShoes_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: YoroiA_RightShoes_geo
+      parentName: YoroiA_grp
+      position: {x: -0, y: 0, z: -0.049999997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Lctr_Reference
+      parentName: Zonbi_rig(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Hips
+      parentName: Lctr_Reference
+      position: {x: 2.4853452e-18, y: 0.850798, z: -0.004711}
+      rotation: {x: 0.54574645, y: -0.44962296, z: -0.54574645, w: 0.44962296}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spine
+      parentName: Hips
+      position: {x: -0.08461152, y: 0.000000010636297, z: -3.5951176e-18}
+      rotation: {x: -3.8445684e-18, y: 1.01326746e-16, z: 0.15725318, w: 0.98755836}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spine1
+      parentName: Spine
+      position: {x: -0.097543254, y: 0.0000000072542954, z: 4.660596e-18}
+      rotation: {x: 6.0024904e-33, y: 7.979744e-19, z: -0.013031911, w: 0.9999151}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Spine2
+      parentName: Spine1
+      position: {x: -0.10871122, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0.005628621, w: 0.99998415}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Neck
+      parentName: Spine2
+      position: {x: -0.21989584, y: 0.0000000082098905, z: -1.2796506e-17}
+      rotation: {x: 7.702735e-33, y: 9.602844e-18, z: -0.15682633, w: 0.9876262}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Head
+      parentName: Neck
+      position: {x: -0.052329116, y: 0.0000000035312095, z: -1.7059459e-17}
+      rotation: {x: 0, y: -2.311116e-33, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftShoulder
+      parentName: Spine2
+      position: {x: -0.13038595, y: 0.03412398, z: 0.025118}
+      rotation: {x: 0.12715067, y: 0.65827495, z: 0.07765702, w: 0.7378863}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftArm
+      parentName: LeftShoulder
+      position: {x: -0.17108503, y: 0.0000000012123916, z: -0.000000015474882}
+      rotation: {x: 0.011011495, y: 0.066348985, z: -0.13052729, w: 0.9891609}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftForeArm
+      parentName: LeftArm
+      position: {x: -0.24525027, y: -0.00000033826862, z: -0.0000002814378}
+      rotation: {x: 0.00012347863, y: -0.009241846, z: -0.046611156, w: 0.9988704}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHand
+      parentName: LeftForeArm
+      position: {x: -0.21521817, y: -0.000000008039707, z: 0.000000010313702}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandIndex1
+      parentName: LeftHand
+      position: {x: -0.12747562, y: 0.028665245, z: -0.016161446}
+      rotation: {x: 0.00039462897, y: -0.008696126, z: 0.014645278, w: 0.99985486}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandIndex2
+      parentName: LeftHandIndex1
+      position: {x: -0.049059294, y: -0.0000000028067888, z: -0.0000000024785873}
+      rotation: {x: -6.032463e-20, y: 1.8471336e-18, z: -1.2143064e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandMiddle1
+      parentName: LeftHand
+      position: {x: -0.12742805, y: 0.0020381908, z: -0.016771669}
+      rotation: {x: 0.00031083767, y: -0.008316174, z: 0.022632286, w: 0.99970925}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandMiddle2
+      parentName: LeftHandMiddle1
+      position: {x: -0.05290483, y: -5.6704597e-10, z: -0.000000027310765}
+      rotation: {x: -1.2956957e-20, y: 8.2737335e-19, z: -1.474515e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandRing1
+      parentName: LeftHand
+      position: {x: -0.1247141, y: -0.023662321, z: -0.017041266}
+      rotation: {x: 0.00015238975, y: -0.0032132168, z: 0.0126042925, w: 0.9999154}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandRing2
+      parentName: LeftHandRing1
+      position: {x: -0.045861386, y: -9.547511e-11, z: 0.000000014472743}
+      rotation: {x: -1.1166277e-19, y: 2.5521438e-18, z: -6.938894e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandPinky1
+      parentName: LeftHand
+      position: {x: -0.11607096, y: -0.044426445, z: -0.017690001}
+      rotation: {x: 0.00031897327, y: -0.011120403, z: 0.031312294, w: 0.99944776}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandPinky2
+      parentName: LeftHandPinky1
+      position: {x: -0.046527438, y: -0.0000000018075712, z: 0.000000033875356}
+      rotation: {x: 2.1639045e-20, y: 8.718294e-18, z: -7.155734e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandThumb1
+      parentName: LeftHand
+      position: {x: -0.034221027, y: 0.020969862, z: 0.009331418}
+      rotation: {x: 0.54349744, y: -0.19551, z: -0.32487798, w: 0.748893}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandThumb2
+      parentName: LeftHandThumb1
+      position: {x: -0.043291986, y: -0.0000000456549, z: 0.000000007878414}
+      rotation: {x: 0.024947453, y: 0.035948616, z: 0.016965657, w: 0.9988982}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftHandThumb3
+      parentName: LeftHandThumb2
+      position: {x: -0.03890221, y: 0.000000056498134, z: -0.000000015515496}
+      rotation: {x: 5.9139754e-17, y: -2.7755576e-17, z: 1.1159435e-16, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightShoulder
+      parentName: Spine2
+      position: {x: -0.13038595, y: 0.03412398, z: -0.025118}
+      rotation: {x: -0.12715067, y: -0.65827495, z: 0.07765702, w: 0.7378863}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightArm
+      parentName: RightShoulder
+      position: {x: -0.17108503, y: 0.0000000012123917, z: 0.000000015474882}
+      rotation: {x: -0.011011493, y: -0.066348955, z: -0.13052726, w: 0.9891609}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightForeArm
+      parentName: RightArm
+      position: {x: -0.24525027, y: -0.0000003241283, z: 0.00000026633933}
+      rotation: {x: -0.00012347981, y: 0.00924183, z: -0.0466112, w: 0.9988704}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHand
+      parentName: RightForeArm
+      position: {x: -0.21521817, y: -0.000000014447556, z: -0.000000016326155}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandThumb1
+      parentName: RightHand
+      position: {x: -0.034221027, y: 0.02096986, z: -0.00933142}
+      rotation: {x: -0.5434974, y: 0.19550994, z: -0.3248774, w: 0.7488933}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandThumb2
+      parentName: RightHandThumb1
+      position: {x: -0.043291986, y: -0.000000045248377, z: -0.000000008921759}
+      rotation: {x: -0.024947306, y: -0.035947952, z: 0.016966017, w: 0.99889815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandThumb3
+      parentName: RightHandThumb2
+      position: {x: -0.03890221, y: 0.00000005707901, z: 0.000000014522601}
+      rotation: {x: 5.0043898e-18, y: 1.110223e-16, z: 1.6249877e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandIndex1
+      parentName: RightHand
+      position: {x: -0.12747562, y: 0.02866524, z: 0.016161442}
+      rotation: {x: -0.00039462897, y: 0.008696126, z: 0.014645278, w: 0.99985486}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandIndex2
+      parentName: RightHandIndex1
+      position: {x: -0.049059294, y: -0.0000000042716097, z: 0.0000000010980806}
+      rotation: {x: 2.2499313e-22, y: 2.025178e-19, z: -5.2041704e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandMiddle1
+      parentName: RightHand
+      position: {x: -0.12742805, y: 0.0020381866, z: 0.016771665}
+      rotation: {x: -0.00031083767, y: 0.008316174, z: 0.022632286, w: 0.99970925}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandMiddle2
+      parentName: RightHandMiddle1
+      position: {x: -0.05290483, y: -0.0000000021465012, z: 0.000000025817641}
+      rotation: {x: -2.7793269e-21, y: -2.7567448e-20, z: -1.3010426e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandRing1
+      parentName: RightHand
+      position: {x: -0.1247141, y: -0.023662325, z: 0.017041262}
+      rotation: {x: -0.00015238975, y: 0.0032132168, z: 0.0126042925, w: 0.9999154}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandRing2
+      parentName: RightHandRing1
+      position: {x: -0.045861386, y: -0.0000000014624193, z: -0.000000015761708}
+      rotation: {x: -1.00188116e-20, y: 3.8385482e-19, z: -3.469447e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandPinky1
+      parentName: RightHand
+      position: {x: -0.11607096, y: -0.044426445, z: 0.017689997}
+      rotation: {x: -0.00031897327, y: 0.011120403, z: 0.031312294, w: 0.99944776}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightHandPinky2
+      parentName: RightHandPinky1
+      position: {x: -0.046527438, y: -0.0000000031978127, z: -0.000000035192336}
+      rotation: {x: 4.2351647e-22, y: 9.896614e-20, z: 2.1684043e-19, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftUpLeg
+      parentName: Hips
+      position: {x: 0.054796517, y: -0.0007206307, z: 0.087060004}
+      rotation: {x: -0.11034791, y: 0.993893, z: 9.388618e-16, w: -1.4755657e-16}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftLeg
+      parentName: LeftUpLeg
+      position: {x: -0.3474021, y: -5.5465965e-10, z: -7.105427e-17}
+      rotation: {x: 3.8266573e-17, y: 0.0000014282313, z: 0.05644722, w: 0.9984056}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftFoot
+      parentName: LeftLeg
+      position: {x: -0.36000025, y: 3.6196943e-10, z: 0.0000000032806218}
+      rotation: {x: 1.8919885e-17, y: -0.000002223571, z: -0.5941022, w: 0.8043896}
+      scale: {x: 1, y: 1, z: 1}
+    - name: LeftToeBase
+      parentName: LeftFoot
+      position: {x: -0.13601471, y: 0, z: 0}
+      rotation: {x: -3.0895394e-16, y: 1.2442258e-16, z: -2.7755576e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightUpLeg
+      parentName: Hips
+      position: {x: 0.054796517, y: -0.0007206307, z: -0.087060004}
+      rotation: {x: -0.11034791, y: 0.993893, z: -9.483636e-16, w: 6.197442e-17}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightLeg
+      parentName: RightUpLeg
+      position: {x: -0.3474021, y: -5.5465965e-10, z: -5.3290704e-17}
+      rotation: {x: 7.8767486e-17, y: -0.0000014282313, z: 0.05644722, w: 0.9984056}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightFoot
+      parentName: RightLeg
+      position: {x: -0.36000025, y: 3.6196943e-10, z: -0.0000000032806218}
+      rotation: {x: -4.200391e-17, y: 0.000002223571, z: -0.5941022, w: 0.8043896}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RightToeBase
+      parentName: RightFoot
+      position: {x: -0.13601471, y: 2.6380764e-12, z: 0.0000000013401404}
+      rotation: {x: -9.494694e-17, y: 8.2948454e-17, z: -2.7755576e-17, w: 1}
+      scale: {x: 1, y: 1, z: 1}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -94,13 +429,13 @@ ModelImporter:
     globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
