@@ -33,6 +33,7 @@ public class D3PatternSystem : MonoBehaviour {
         public List<int> item = new List<int>();
     }
     public List<GameObject> item_Pref = new List<GameObject>();
+    private List<int> disabledItemIndices = new List<int>();
 
     public bool ChangueSkybox;
     public Material SkyBoxForDefaultPatternSystem;
@@ -401,8 +402,21 @@ public class D3PatternSystem : MonoBehaviour {
 
 	void Start(){
 		
-		SettingVariableFirst();
+        SettingVariableFirst();
         instance = this;
+
+        disabledItemIndices.Clear();
+        for (int i = 0; i < item_Pref.Count; i++)
+        {
+            if (item_Pref[i] != null)
+            {
+                string name = item_Pref[i].name;
+                if (name.Contains("Item_Sprint") || name.Contains("Item_Special"))
+                {
+                    disabledItemIndices.Add(i);
+                }
+            }
+        }
 		GenerateObjectPool();
 		if (ItemsPool != null && BuildingPool != null && GeneratedPatternPool != null)
 		{
@@ -2147,6 +2161,7 @@ public class D3PatternSystem : MonoBehaviour {
     }
 	
 	void AddItemWihtType_Left(QueueFloor floor, int slotIndex,int type){
+        if (disabledItemIndices.Contains(type - 1)) return;
 		if(patternItem[randomItem].itemType_Left[slotIndex].x == type && patternItem[randomItem].itemType_Left[slotIndex] !=null)
         {
 			int j = 0;
@@ -2164,6 +2179,7 @@ public class D3PatternSystem : MonoBehaviour {
 	}
 	
 	void AddItemWihtType_Middle(QueueFloor floor, int slotIndex,int type){
+        if (disabledItemIndices.Contains(type - 1)) return;
 		if(patternItem[randomItem].itemType_Middle[slotIndex].x == type && patternItem[randomItem].itemType_Middle[slotIndex] !=null)
         {
 			int j = 0;
@@ -2181,6 +2197,7 @@ public class D3PatternSystem : MonoBehaviour {
 	}
 	
 	void AddItemWihtType_Right(QueueFloor floor, int slotIndex,int type){
+        if (disabledItemIndices.Contains(type - 1)) return;
 		if(patternItem[randomItem].itemType_Right[slotIndex].x == type && patternItem[randomItem].itemType_Right[slotIndex] != null){
 			int j = 0;
 			while(j < amount_Item_Pattern_Right[type-1]){
@@ -2226,6 +2243,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     void AddItemWihtType_LeftRocket(QueueFloor floor, int slotIndex, int type)
     {
+        if (disabledItemIndices.Contains(type - 1)) return;
         if (patternItemRocket[randomItemRocket].itemType_Left[slotIndex].x == type && patternItemRocket[randomItemRocket].itemType_Left[slotIndex] != null)
         {
             int j = 0;
@@ -2258,6 +2276,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     void AddItemWihtType_MiddleRocket(QueueFloor floor, int slotIndex, int type)
     {
+        if (disabledItemIndices.Contains(type - 1)) return;
         if (patternItemRocket[randomItemRocket].itemType_Middle[slotIndex].x == type && patternItemRocket[randomItemRocket].itemType_Middle[slotIndex] != null)
         {
             int j = 0;
@@ -2291,6 +2310,7 @@ public class D3PatternSystem : MonoBehaviour {
   
 	void AddItemWihtType_RightRocket(QueueFloor floor, int slotIndex, int type)
     {
+        if (disabledItemIndices.Contains(type - 1)) return;
         if (patternItemRocket[randomItemRocket].itemType_Right[slotIndex].x == type && patternItemRocket[randomItemRocket].itemType_Right[slotIndex] != null)
         {
             int j = 0;
@@ -2323,6 +2343,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     void AddItemWihtType_LeftSpecial(QueueFloor floor, int slotIndex, int type)
     {
+        if (disabledItemIndices.Contains(type - 1)) return;
         if (patternItemSpecial[randomItemSpecial].itemType_Left[slotIndex].x == type && patternItemSpecial[randomItemSpecial].itemType_Left[slotIndex] != null)
         {
             int j = 0;
@@ -2355,6 +2376,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     void AddItemWihtType_MiddleSpecial(QueueFloor floor, int slotIndex, int type)
     {
+        if (disabledItemIndices.Contains(type - 1)) return;
         if (patternItemSpecial[randomItemSpecial].itemType_Middle[slotIndex].x == type && patternItemSpecial[randomItemSpecial].itemType_Middle[slotIndex] != null)
         {
             int j = 0;
@@ -2388,6 +2410,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     void AddItemWihtType_RightSpecial(QueueFloor floor, int slotIndex, int type)
     {
+        if (disabledItemIndices.Contains(type - 1)) return;
         if (patternItemSpecial[randomItemSpecial].itemType_Right[slotIndex].x == type && patternItemSpecial[randomItemSpecial].itemType_Right[slotIndex] != null)
         {
             int j = 0;

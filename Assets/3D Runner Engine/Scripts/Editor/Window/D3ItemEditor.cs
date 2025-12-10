@@ -79,21 +79,21 @@ public class D3ItemEditor : Editor {
 
             }
 
-            if (itemTarget.typeItem == TypeItem.ItemSprint )
-            {
-                GUILayout.Space(10f);
-                EditorGUILayout.TextArea("effect value Max to add (20)", GUI.skin.GetStyle("HelpBox"));
-                itemTarget.itemEffectValue = EditorGUILayout.FloatField("Speed Effect Value: ", itemTarget.itemEffectValue);
+            //if (itemTarget.typeItem == TypeItem.ItemSprint )
+            //{
+            //    GUILayout.Space(10f);
+            //    EditorGUILayout.TextArea("effect value Max to add (20)", GUI.skin.GetStyle("HelpBox"));
+            //    itemTarget.itemEffectValue = EditorGUILayout.FloatField("Speed Effect Value: ", itemTarget.itemEffectValue);
 
-            }
-            if (itemTarget.typeItem == TypeItem.ItemSpecial)
-            {
-                GUILayout.Space(10f);
-                EditorGUILayout.TextArea("effect value Max to add (20)", GUI.skin.GetStyle("HelpBox"));
-                itemTarget.itemEffectValue = EditorGUILayout.FloatField("Speed Effect Value: ", itemTarget.itemEffectValue);
+            //}
+            //if (itemTarget.typeItem == TypeItem.ItemSpecial)
+            //{
+            //    GUILayout.Space(10f);
+            //    EditorGUILayout.TextArea("effect value Max to add (20)", GUI.skin.GetStyle("HelpBox"));
+            //    itemTarget.itemEffectValue = EditorGUILayout.FloatField("Speed Effect Value: ", itemTarget.itemEffectValue);
                
 
-            }
+            //}
 
             if (itemTarget.typeItem == TypeItem.ItemMultiply)
             {
@@ -107,7 +107,7 @@ public class D3ItemEditor : Editor {
                 itemTarget.itemEffectValue = 20;
             }
 
-            if (itemTarget.typeItem == TypeItem.ItemSprint || itemTarget.typeItem == TypeItem.ItemMultiply || itemTarget.typeItem == TypeItem.ItemJump || itemTarget.typeItem == TypeItem.ItemShield || itemTarget.typeItem == TypeItem.ItemMagnet || itemTarget.typeItem == TypeItem.ItemSpecial)
+            if (itemTarget.typeItem == TypeItem.ItemMultiply || itemTarget.typeItem == TypeItem.ItemJump || itemTarget.typeItem == TypeItem.ItemShield || itemTarget.typeItem == TypeItem.ItemMagnet)
             {
                 GUILayout.Space(10f);
                 EditorGUILayout.TextArea("duration item", GUI.skin.GetStyle("HelpBox"));
@@ -115,7 +115,7 @@ public class D3ItemEditor : Editor {
 
             }
 
-            if (itemTarget.typeItem == TypeItem.ItemSprint || itemTarget.typeItem == TypeItem.ItemMultiply || itemTarget.typeItem == TypeItem.ItemJump || itemTarget.typeItem == TypeItem.ItemShield || itemTarget.typeItem == TypeItem.ItemMagnet || itemTarget.typeItem == TypeItem.Coin || itemTarget.typeItem == TypeItem.ItemSpecial)
+            if (itemTarget.typeItem == TypeItem.ItemMultiply || itemTarget.typeItem == TypeItem.ItemJump || itemTarget.typeItem == TypeItem.ItemShield || itemTarget.typeItem == TypeItem.ItemMagnet || itemTarget.typeItem == TypeItem.Coin)
             {
                 GUILayout.Space(10f);
                 EditorGUILayout.TextArea("rotate item// first add script D3 Item Rotate", GUI.skin.GetStyle("HelpBox"));

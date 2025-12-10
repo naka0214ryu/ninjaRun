@@ -36,7 +36,7 @@ public class D3Item : MonoBehaviour {
 	public Color colorPattern;
 	
 	public enum TypeItem{
-		Null, Coin, Obstacle, Obstacle_Roll, ItemJump, ItemSprint, ItemMagnet, ItemMultiply, Moving_Obstacle, ItemShield, ItemSpecial,Enemy
+		Null, Coin, Obstacle, Obstacle_Roll, ItemJump, ItemSprint, ItemMagnet, ItemMultiply, Moving_Obstacle, ItemShield, NormalEnemy
     }
 	
 	public TypeItem typeItem;
@@ -145,14 +145,10 @@ public class D3Item : MonoBehaviour {
                 D3SoundManager.instance.PlayingSound("GetItem");
                 HideObj();
                 initEffect(effectHit);
-            }
-            else if (typeItem == TypeItem.ItemSpecial)
+            }else if (typeItem == TypeItem.NormalEnemy)
             {
-				float sum = duration + SpecialTime;
-                D3Controller.instace.ItemSpecial(itemEffectValue, sum);
-                D3SoundManager.instance.PlayingSound("GetItem");
                 HideObj();
-                initEffect(effectHit);
+                D3SoundManager.instance.PlayingSound("HitOBJ");
             }
         }
 	}

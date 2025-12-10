@@ -807,7 +807,7 @@ public class D3GUIManager : MonoBehaviour
                                 D3GameController.instace.StartCoroutine(D3GameController.instace.ResetGame());
 
 								D3Controller.instace.GetComponent<Animator>().PlayInFixedTime("WinGameUI");
-								D3EnemyController.instance.GetComponent<Animator>().PlayInFixedTime("Idle");
+								//D3EnemyController.instance.GetComponent<Animator>().PlayInFixedTime("Idle");
                             }
 
                         }
@@ -940,20 +940,20 @@ public class D3GUIManager : MonoBehaviour
 							}
 						}
 
-						if (itemStateSet[i].itemType == D3Item.TypeItem.ItemSprint)
-						{
-							if (D3Controller.instace.timeSprint > 0)
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(true);
-								ShowGUI(i, D3Controller.instace.timeSprint);
-							}
-							else
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(false);
-							}
-						}
+						//if (itemStateSet[i].itemType == D3Item.TypeItem.ItemSprint)
+						//{
+						//	if (D3Controller.instace.timeSprint > 0)
+						//	{
+						//		itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
+						//		itemStateSet[i].guiText.transform.gameObject.SetActive(true);
+						//		ShowGUI(i, D3Controller.instace.timeSprint);
+						//	}
+						//	else
+						//	{
+						//		itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
+						//		itemStateSet[i].guiText.transform.gameObject.SetActive(false);
+						//	}
+						//}
 						if (itemStateSet[i].itemType == D3Item.TypeItem.ItemShield)
 						{
 							if (D3Controller.instace._ImmortalityTime > 0)
@@ -968,20 +968,6 @@ public class D3GUIManager : MonoBehaviour
 								itemStateSet[i].guiText.transform.gameObject.SetActive(false);
 							}
 						}
-                        if (itemStateSet[i].itemType == D3Item.TypeItem.ItemSpecial)
-                        {
-                            if (D3Controller.instace.timeSpecial > 0)
-                            {
-                                itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
-                                itemStateSet[i].guiText.transform.gameObject.SetActive(true);
-                                ShowGUI(i, D3Controller.instace.timeSpecial);
-                            }
-                            else
-                            {
-                                itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
-                                itemStateSet[i].guiText.transform.gameObject.SetActive(false);
-                            }
-                        }
                     }
 				}
 
