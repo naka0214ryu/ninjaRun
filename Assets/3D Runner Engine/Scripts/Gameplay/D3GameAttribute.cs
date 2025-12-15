@@ -33,7 +33,7 @@ public class D3GameAttribute : MonoBehaviour {
 	[HideInInspector]
 	public int lifeSave;
 	[HideInInspector]
-	public float speed = 5;
+	public float speed = 10;
 	[HideInInspector]
 	public float life;
     [HideInInspector]

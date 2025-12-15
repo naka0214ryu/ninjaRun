@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using UnityEngine.InputSystem;
+//using UnityEngine.InputSystem;
 
 public class PaternWindowEditor : EditorWindow {
 

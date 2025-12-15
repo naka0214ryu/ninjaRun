@@ -813,7 +813,7 @@ public class D3TitleEsceneEditor : Editor
 
         if (EditorGUI.EndChangeCheck())
         {
-#if UNITY_In_APP
+#if UNITY_IAP
             if (GameShop.useForGooglePlay)
                 UnityEditor.Purchasing.UnityPurchasingEditor.TargetAndroidStore(UnityEngine.Purchasing.AppStore.GooglePlay);
             if (GameShop.useForAmazon)
