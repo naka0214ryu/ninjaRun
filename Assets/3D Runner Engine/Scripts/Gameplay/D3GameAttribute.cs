@@ -63,7 +63,7 @@ public class D3GameAttribute : MonoBehaviour {
         speed = starterSpeed;
 		distance = 0;
 		coin = 0;
-		life = 1;
+		life = 3;
         lifeSave = D3GameData.LoadLife();
         Totalcoin = D3GameData.LoadCoin();
 		BestScore = D3GameData.LoadBestScore();
@@ -127,7 +127,7 @@ public class D3GameAttribute : MonoBehaviour {
         }
 		distance = 0;
 		coin = 0;
-		life = 1;
+		life = 3;
 		level = 0;
 		pause = false;
 		deleyDetect = false;
@@ -161,7 +161,7 @@ public class D3GameAttribute : MonoBehaviour {
             speed = D3Controller.instace.speedMove;
 
         }
-        life = 1;
+        life = 3;
         pause = false;
 		deleyDetect = false;
 		ageless = false;

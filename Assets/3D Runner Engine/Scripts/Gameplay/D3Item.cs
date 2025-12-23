@@ -266,6 +266,10 @@ public class D3Item : MonoBehaviour {
 			if(D3Controller.instace.timeSprint <= 0 && !D3Controller.instace.IsHoverboard && !D3Controller.instace.IsImmortality)
 			{
 				D3GameAttribute.gameAttribute.life -= decreaseLife;
+				if(D3GameAttribute.gameAttribute.life > 0)
+				{
+					D3Controller.instace.ActivateImmortality();
+				}
 				D3GameAttribute.gameAttribute.ActiveShakeCamera();
 			}
 
@@ -282,7 +286,15 @@ public class D3Item : MonoBehaviour {
 			}
             if (D3Controller.instace.IsImmortality)
             {
-                HideObj();
+                // HideObj(); // Don't hide object if just blinking through it? User said "invincible time", usually means passing through.
+				// However, standard runner logic: if invincible, you destroy or ignore.
+				// User request: "invincible for 2 seconds".
+				// The existing code for IsImmortality just hides object and shakes.
+				// If I am blinking, I should probably ignoring collision logic or just not taking damage.
+				// Actually, if IsImmortality is true, the first IF block is skipped.
+				// So we just need to decide what happens to the obstacle.
+				// Existing code:
+                HideObj(); 
                 D3GameAttribute.gameAttribute.ActiveShakeCamera();
             }
 

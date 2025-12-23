@@ -37,6 +37,7 @@ public class D3Controller : MonoBehaviour {
     public GameObject SpecialItem;
     public GameObject HoverBoardPositionList;
 	public List<GameObject> HoverBoardList;
+    private Renderer[] _renderers;
 
 	//stats
 	public float AddSprintTime =  0;
@@ -398,6 +399,7 @@ public class D3Controller : MonoBehaviour {
 
             magnetCollider.SetActive(false);
         }
+        _renderers = GetComponentsInChildren<Renderer>();
         Invoke("WaitStart", 0.2f);
     }
 
@@ -687,8 +689,32 @@ public class D3Controller : MonoBehaviour {
                         ImmortalityEffect.SetActive(false);
                     }
                     IsImmortalityAnimation = false;
+                    
+                    // Restore renderers visibility
+                    foreach (var r in _renderers)
+                    {
+                        if (r != null) r.enabled = true;
+                    }
                 }
             }
+        }
+    }
+
+    IEnumerator BlinkPlayer()
+    {
+        while (IsImmortality)
+        {
+            foreach (var r in _renderers)
+            {
+                if (r != null) r.enabled = !r.enabled;
+            }
+            yield return new WaitForSeconds(0.1f);
+        }
+        
+        // Ensure visible when done (redundant safety)
+        foreach (var r in _renderers)
+        {
+            if (r != null) r.enabled = true;
         }
     }
 
@@ -1390,13 +1416,50 @@ public class D3Controller : MonoBehaviour {
 		if (!IsImmortalityAnimation)
 		{
 			IsImmortalityAnimation = true;
-			if (ImmortalityEffect != null)
+			// Removed barrier effect as per request
+			/*if (ImmortalityEffect != null)
 			{
 				ImmortalityEffect.SetActive(true);
-			}
-
+			}*/
+            StartCoroutine(BlinkPlayer());
+            StartCoroutine(HitSpeedPenalty());
 		}
 	}
+    
+    IEnumerator HitSpeedPenalty()
+    {
+        float originalSpeed = D3GameAttribute.gameAttribute.speed;
+        float penaltySpeed = 2.0f; // Target slow speed
+        float durationDecel = 0.1f;
+        float durationHold = 0.5f;
+        float durationRecover = 0.4f;
+        
+        float t = 0;
+        
+        // Decelerate (0.1s)
+        while (t < durationDecel)
+        {
+            t += Time.deltaTime;
+            D3GameAttribute.gameAttribute.speed = Mathf.Lerp(originalSpeed, penaltySpeed, t / durationDecel);
+            yield return null;
+        }
+        
+        D3GameAttribute.gameAttribute.speed = penaltySpeed;
+
+        // Hold speed (0.5s)
+        yield return new WaitForSeconds(durationHold);
+        
+        t = 0;
+        // Accelerate back (0.4s)
+        while (t < durationRecover)
+        {
+            t += Time.deltaTime;
+            D3GameAttribute.gameAttribute.speed = Mathf.Lerp(penaltySpeed, originalSpeed, t / durationRecover);
+            yield return null;
+        }
+        
+        D3GameAttribute.gameAttribute.speed = originalSpeed;
+    }
 
 	public void ItemImmortality(float time)
 	{
