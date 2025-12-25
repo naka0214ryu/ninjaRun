@@ -313,7 +313,8 @@ public class D3Controller : MonoBehaviour {
     void OnTriggerEnter(Collider col) {
 		if (ColActivate)
 		{
-			if (col.tag == "Item")
+			//タグをEnemyに変えても動作するように修正
+			if (col.tag == "Item" || col.tag == "Enemy")
 			{
                 if (col.GetComponent<D3Item>())
                 {

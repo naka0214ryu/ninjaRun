@@ -4,39 +4,40 @@ using UnityEditor;
 
 public class D3Item : MonoBehaviour {
 	
-	public float scoreAdd; //add money if item = coin
-	public int decreaseLife; //decrease life if item = obstacle 
-	[HideInInspector] public int itemID; //item id
-	public float speedMove; //speed move for moving obstacle
-	public float duration; // duration item
-	public float itemEffectValue; // effect value(if item star = speed , if item multiply = multiply number)
-	public D3ItemCoinRotate itemRotate; // rotate item
-	public GameObject effectHit; // effect when hit item
-
+	public float scoreAdd; // アイテムがコインの場合の加算スコア (add money if item = coin)
+	public int decreaseLife; // アイテムが障害物の場合のライフ減少量 (decrease life if item = obstacle)
+	[HideInInspector] public int itemID; // アイテムID (item id)
+	public float speedMove; // 動く障害物の移動速度 (speed move for moving obstacle)
+	public float duration; // アイテムの効果持続時間 (duration item)
+	public float itemEffectValue; // アイテムの効果値（スターなら速度、倍率なら倍率数） (effect value(if item star = speed , if item multiply = multiply number))
+	public D3ItemCoinRotate itemRotate; // アイテムの回転 (rotate item)
+	public GameObject effectHit; // アイテムヒット時のエフェクト (effect when hit item)
+	
 	
 
 	//Lights
-    public GameObject listLights;
-    public AudioClip audioHorn;
+    public GameObject listLights; // ライトのゲームオブジェクト
+    public AudioClip audioHorn; // クラクションのオーディオクリップ
     [Range(0, 100)]
-    public int percentPlay = 100;
-    [HideInInspector] public  bool statusPlay = true;
+    public int percentPlay = 100; // 再生確率
+    [HideInInspector] public  bool statusPlay = true; // 再生状態
 
 
-    public bool itemActive = false;
+    public bool itemActive = false; // アイテムがアクティブかどうか
 
 
-    bool Mesh = true;
+    bool Mesh = true; // メッシュの表示状態
 
 	[HideInInspector] public bool isEditing;
 	[HideInInspector] public Object targetPref;
 	[HideInInspector] public string scenePath;
 
 
-	public Color colorPattern;
+	public Color colorPattern; // ギズモの色パターン
 	
 	public enum TypeItem{
 		Null, Coin, Obstacle, Obstacle_Roll, ItemJump, ItemSprint, ItemMagnet, ItemMultiply, Moving_Obstacle, ItemShield, NormalEnemy
+        // コイン, 障害物, 回転障害物, ジャンプアイテム, ダッシュアイテム, マグネット, スコア倍率, 動く障害物, シールド, 通常の敵
     }
 	
 	public TypeItem typeItem;
@@ -69,7 +70,8 @@ public class D3Item : MonoBehaviour {
     {
 		if(GetComponent<Collider>() && typeItem == TypeItem.Moving_Obstacle && itemActive)
 		{
-            if (col.tag == "Item")
+            //タグをEnemyに変えても動作するように修正
+            if (col.tag == "Item" || col.tag == "Enemy")
             {
                 if (col.GetComponent<D3Item>())
                 {
@@ -81,7 +83,7 @@ public class D3Item : MonoBehaviour {
     }
 
 
-    //Set item effect
+    // アイテムの効果を設定・発動するメソッド (Set item effect)
     public void ItemGet(float AddSprintTime, float AddSpecialTime, float AddMultiplyTime, float AddMagnetTime, float AddShieldTime)
     {
 		float SprintTime = AddSprintTime;
@@ -245,7 +247,7 @@ public class D3Item : MonoBehaviour {
     }
 
 
-    //Coin method
+    // コイン獲得時の処理 (Coin method)
     private void HitCoin(){
 		if(D3Controller.instace.isMultiply == false){
 			D3GameAttribute.gameAttribute.coin += scoreAdd;
@@ -256,7 +258,7 @@ public class D3Item : MonoBehaviour {
 		HideObj();
 	}
 	
-	//Obstacle method
+	// 障害物ヒット時の処理 (Obstacle method)
 	private void HitObstacle(){
         statusPlay = false;
         if (listLights != null) listLights.SetActive(false);
@@ -344,7 +346,7 @@ public class D3Item : MonoBehaviour {
         }
     }
 
-    //Magnet method
+    // マグネット効果によるアイテム吸収処理 (Magnet method)
     public IEnumerator UseAbsorb(GameObject targetObj){
 		bool isLoop = true;
 		useAbsorb = true;
