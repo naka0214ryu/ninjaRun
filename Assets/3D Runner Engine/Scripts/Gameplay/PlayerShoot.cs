@@ -6,7 +6,7 @@ public class PlayerShoot : MonoBehaviour
     public GameObject playerBulletPrefab;
 
     // クールタイム（秒）
-    private float cooldownTime = 0.6f;
+    private float cooldownTime = 0.4f;
     // クールタイム計測用タイマー
     private float currentCooldown = 0f;
 

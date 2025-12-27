@@ -1,11 +1,22 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class PlayerBullet : MonoBehaviour
 {
     // 追尾対象の敵
     private Transform target;
     // 弾の飛行速度
-    private float speed = 45f; // 高速で飛ぶ
+    private float speed = 45f;
+
+    private void Awake()
+    {
+        Rigidbody rb = GetComponent<Rigidbody>();
+        rb.useGravity = false;
+        rb.isKinematic = true;
+        
+        // 4秒後に強制的に削除（長距離飛び続けるのを防ぐ）
+        Destroy(gameObject, 4.0f);
+    }
 
     // 初期化メソッド：PlayerShootからターゲットを受け取る
     public void Initialize(GameObject enemyTarget)
@@ -18,8 +29,8 @@ public class PlayerBullet : MonoBehaviour
 
     void Update()
     {
-        // ターゲットが存在する場合、ターゲットに向かって移動
-        if (target != null)
+        // ターゲットが存在し、かつアクティブである（非表示になっていない）場合
+        if (target != null && target.gameObject.activeInHierarchy)
         {
             // ターゲットの方向を向く（足元ではなく中心を狙うためにYに0.5を加算）
             transform.LookAt(target.position + new Vector3(0, 0.5f, 0));
@@ -36,20 +47,6 @@ public class PlayerBullet : MonoBehaviour
             // 画面外に出続けるのを防ぐため、ターゲットロスト後一定時間で消す処理などを入れても良い
             // 今回はとりあえずそのまま走らせる（またはDestroy(gameObject)してもよい）
             Destroy(gameObject, 2.0f); // ターゲットを見失ったら2秒後に消滅
-        }
-    }
-
-    // 衝突判定
-    void OnTriggerEnter(Collider other)
-    {
-        // タグがEnemyのオブジェクトに当たったら
-        if (other.CompareTag("Enemy"))
-        {
-            // ここで敵にダメージを与える処理などを呼ぶことも可能
-            // 例: other.GetComponent<EnemyScript>().TakeDamage();
-
-            // 弾自身を消去
-            Destroy(gameObject);
         }
     }
 }
