@@ -157,7 +157,7 @@ public class D3EnemyController : MonoBehaviour
         }
         IsSArrest();
         transform.position = Vector3.MoveTowards(transform.position, D3GameController.instace.Player.transform.position + PosEnemyWhenArrestPlayer, SpeedEnemy);
-        D3GameAttribute.gameAttribute.life -= decreaseLife;
+        D3Controller.instace.TakeDamage(decreaseLife);
         D3GameAttribute.gameAttribute.ActiveShakeCamera();
     }
     public void ResetCount() {

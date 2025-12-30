@@ -13,7 +13,7 @@ public class PlayerBullet : MonoBehaviour
         Rigidbody rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
         rb.isKinematic = true;
-        
+
         // 4秒後に強制的に削除（長距離飛び続けるのを防ぐ）
         Destroy(gameObject, 4.0f);
     }
@@ -24,6 +24,9 @@ public class PlayerBullet : MonoBehaviour
         if (enemyTarget != null)
         {
             target = enemyTarget.transform;
+
+            // ターゲットの方向を向く（足元ではなく中心を狙うためにYに0.5を加算）
+            transform.LookAt(target.position + new Vector3(0, 0.5f, 0));
         }
     }
 
@@ -32,8 +35,6 @@ public class PlayerBullet : MonoBehaviour
         // ターゲットが存在し、かつアクティブである（非表示になっていない）場合
         if (target != null && target.gameObject.activeInHierarchy)
         {
-            // ターゲットの方向を向く（足元ではなく中心を狙うためにYに0.5を加算）
-            transform.LookAt(target.position + new Vector3(0, 0.5f, 0));
             // 前方に移動
             transform.Translate(Vector3.forward * speed * Time.deltaTime);
         }

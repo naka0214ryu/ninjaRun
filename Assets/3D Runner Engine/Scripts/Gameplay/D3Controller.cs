@@ -148,7 +148,63 @@ public class D3Controller : MonoBehaviour {
 
 	bool StopPlayer = false;
 
-    //Check item collider
+    // 体力システム
+    public int maxLife = 3;
+    public int currentLife;
+    public float invincibilityDuration = 2.0f;
+    private bool isInvincible = false;
+    public Renderer[] playerRenderers; // インスペクターで割り当てるか、自動的に検索します
+
+    public void ActivateImmortality()
+    {
+        _ImmortalityTime = invincibilityDuration; // Use inspector duration
+        IsImmortality = true;
+        isInvincible = true; // Use private flag for blinking consistency
+        
+        if (!IsImmortalityAnimation)
+        {
+            IsImmortalityAnimation = true;
+            if (ImmortalityEffect != null)
+            {
+                ImmortalityEffect.SetActive(true);
+            }
+        }
+        
+        StartCoroutine(BlinkRoutine());
+    }
+
+    IEnumerator BlinkRoutine()
+    {
+        // 点滅エフェクト
+        float timer = 0;
+        bool visible = true;
+        
+        // 割り当てられていない場合、レンダラーを自動検索
+        if (playerRenderers == null || playerRenderers.Length == 0)
+        {
+            playerRenderers = GetComponentsInChildren<Renderer>();
+        }
+
+        while (timer < invincibilityDuration)
+        {
+            timer += 0.2f;
+            visible = !visible;
+            foreach (var r in playerRenderers)
+            {
+                 r.enabled = visible;
+            }
+            yield return new WaitForSeconds(0.2f);
+        }
+
+        // 終了時に表示を確認
+        foreach (var r in playerRenderers)
+        {
+            r.enabled = true;
+        }
+
+        isInvincible = false;
+        // Note: IsImmortality is handled in Update loop by _ImmortalityTime
+    }
 
     public void LoadData()
 	{
@@ -310,11 +366,12 @@ public class D3Controller : MonoBehaviour {
         SaveData();
     }
 
+    // ■■■■■■■■■■■■■■■■■■■■OnTriggerEnter■■■■■■■■■■■■■■■■■■■■■■■■■
     void OnTriggerEnter(Collider col) {
 		if (ColActivate)
 		{
-			//タグをEnemyに変えても動作するように修正
-			if (col.tag == "Item" || col.tag == "Enemy")
+            // アイテム、敵との衝突判定
+            if (col.tag == "Item" || col.tag == "Enemy")
 			{
                 if (col.GetComponent<D3Item>())
                 {
@@ -328,15 +385,10 @@ public class D3Controller : MonoBehaviour {
 
                     col.GetComponent<D3Item>().ItemGet(CurrentAddSprintTime, CurrentAddSpecialTime, CurrentAddMultiplyTime, CurrentAddMagnetTime, CurrentAddShieldTime);
 
-                    if (col.GetComponent<D3Item>().typeItem == D3Item.TypeItem.Obstacle || col.GetComponent<D3Item>().typeItem == D3Item.TypeItem.Moving_Obstacle)
-                    {
-                        if (D3EnemyController.instance)
-                        {
-
-                            D3EnemyController.instance.ResetCount();
-
-                        }
-                    }
+                    //if (col.GetComponent<D3Item>().typeItem == D3Item.TypeItem.Obstacle || col.GetComponent<D3Item>().typeItem == D3Item.TypeItem.Moving_Obstacle)
+                    //{
+                    //     // Refactored to TakeDamage()
+                    //}
                 }
 				if (col.GetComponent<D3EnemyController>())
 				{
@@ -348,7 +400,46 @@ public class D3Controller : MonoBehaviour {
 				}
             }
         }
+
+        // 敵の弾に当たった場合のダメージ処理
+        if (col.CompareTag("EnemyBullet"))
+        {
+            Destroy(col.gameObject);
+            TakeDamage(1);
+        }
 	}
+
+    // ダメージを受ける関数
+    public void TakeDamage(int damage)
+    {
+        if (isInvincible || currentLife <= 0 || IsImmortality) return;
+
+        currentLife -= damage;
+        // 互換性のため GameAttribute と同期
+        if (D3GameAttribute.gameAttribute != null)
+        {
+            D3GameAttribute.gameAttribute.life = currentLife;
+            D3GameAttribute.gameAttribute.ActiveShakeCamera();
+        }
+
+        // 敵の追跡ペナルティ（減速効果の代わり）
+        if (D3EnemyController.instance)
+        {
+            D3EnemyController.instance.ResetCount();
+        }
+
+        // プレイヤーの減速
+        StartCoroutine(HitSpeedPenalty());
+
+        if (currentLife <= 0)
+        {
+            Dead();
+        }
+        else
+        {
+            ActivateImmortality();
+        }
+    }
 
     void Start() {
         //Set state character
@@ -400,6 +491,14 @@ public class D3Controller : MonoBehaviour {
 
             magnetCollider.SetActive(false);
         }
+        
+        // ヘルスの初期化
+        currentLife = maxLife;
+        if (D3GameAttribute.gameAttribute != null)
+        {
+            D3GameAttribute.gameAttribute.life = currentLife;
+        }
+
         _renderers = GetComponentsInChildren<Renderer>();
         Invoke("WaitStart", 0.2f);
     }
@@ -1410,22 +1509,8 @@ public class D3Controller : MonoBehaviour {
 		StartCoroutine(CancleMagnet());
 	}
 
-	public void ActivateImmortality()
-	{
-		_ImmortalityTime = ImmortalityTimeWhenRevived;
-		IsImmortality = true;
-		if (!IsImmortalityAnimation)
-		{
-			IsImmortalityAnimation = true;
-			// Removed barrier effect as per request
-			/*if (ImmortalityEffect != null)
-			{
-				ImmortalityEffect.SetActive(true);
-			}*/
-            StartCoroutine(BlinkPlayer());
-            StartCoroutine(HitSpeedPenalty());
-		}
-	}
+
+
     
     IEnumerator HitSpeedPenalty()
     {

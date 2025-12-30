@@ -798,16 +798,9 @@ public class D3GUIManager : MonoBehaviour
                         }
 						if (D3GameController.instace && D3GameAttribute.gameAttribute)
 						{
-							if (D3GameAttribute.gameAttribute.isPlaying)
-							{
-								D3GameAttribute.gameAttribute.isPlaying = false;
-
-                                pauseInSpecial();
-
-                                D3GameController.instace.StartCoroutine(D3GameController.instace.ResetGame());
-
-								D3Controller.instace.GetComponent<Animator>().PlayInFixedTime("WinGameUI");
-								//D3EnemyController.instance.GetComponent<Animator>().PlayInFixedTime("Idle");
+							if (!D3GameAttribute.gameAttribute.bossTurn)
+                            {
+                                D3GameAttribute.gameAttribute.bossTurn = true;
                             }
 
                         }
@@ -1297,6 +1290,25 @@ public class D3GUIManager : MonoBehaviour
 		}
 
 	}
+
+    public void FinishLevel()
+    {
+        if (D3GameController.instace && D3GameAttribute.gameAttribute)
+        {
+            if (D3GameAttribute.gameAttribute.isPlaying)
+            {
+                D3GameAttribute.gameAttribute.isPlaying = false;
+
+                pauseInSpecial();
+
+                D3GameController.instace.StartCoroutine(D3GameController.instace.ResetGame());
+
+                D3Controller.instace.GetComponent<Animator>().PlayInFixedTime("WinGameUI");
+                //D3EnemyController.instance.GetComponent<Animator>().PlayInFixedTime("Idle");
+            }
+
+        }
+    }
 
 	public void WindowBestScore()
 	{

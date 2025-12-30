@@ -247,7 +247,7 @@ public class D3Item : MonoBehaviour {
     }
 
 
-    // コイン獲得時の処理 (Coin method)
+    // コイン獲得時の処理
     private void HitCoin(){
 		if(D3Controller.instace.isMultiply == false){
 			D3GameAttribute.gameAttribute.coin += scoreAdd;
@@ -258,7 +258,7 @@ public class D3Item : MonoBehaviour {
 		HideObj();
 	}
 	
-	// 障害物ヒット時の処理 (Obstacle method)
+	// 障害物ヒット時の処理
 	private void HitObstacle(){
         statusPlay = false;
         if (listLights != null) listLights.SetActive(false);
@@ -267,7 +267,7 @@ public class D3Item : MonoBehaviour {
 			
 			if(D3Controller.instace.timeSprint <= 0 && !D3Controller.instace.IsHoverboard && !D3Controller.instace.IsImmortality)
 			{
-				D3GameAttribute.gameAttribute.life -= decreaseLife;
+				D3Controller.instace.TakeDamage(decreaseLife);
 				if(D3GameAttribute.gameAttribute.life > 0)
 				{
 					D3Controller.instace.ActivateImmortality();

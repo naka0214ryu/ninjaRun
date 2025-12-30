@@ -39,6 +39,8 @@ public class D3GameAttribute : MonoBehaviour {
     [HideInInspector]
     public int HoveBoard;
 	public static D3GameAttribute gameAttribute;
+	[HideInInspector]
+	public bool bossTurn = false;
     [HideInInspector]
     public string SceneTitleToload = "TitleScene";
     [HideInInspector]
