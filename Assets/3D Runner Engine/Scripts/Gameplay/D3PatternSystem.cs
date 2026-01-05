@@ -5,11 +5,14 @@ using static D3PatternSystem;
 
 [System.Serializable]
 public class D3PatternSystem : MonoBehaviour {
+    // D3PatternSystemは、ゲーム内のコース生成、アイテム配置、建物（障害物）の生成、およびオブジェクトプーリング管理を行う主要クラスです。
+    // パターンに基づいてオブジェクトを配置し、プレイヤーの進行に合わせて動的にフロアを生成・リサイクルします。
 
     public static D3PatternSystem instance;
 
     #region Global Variables Items
     //Global Variables Items
+    // アイテムの配置パターンを定義するクラス。左・中・右のレーンごとのアイテムタイプを保持します。
     [System.Serializable]
     public class SetItem
     {
@@ -17,11 +20,13 @@ public class D3PatternSystem : MonoBehaviour {
         public Vector2[] itemType_Middle = new Vector2[31];
         public Vector2[] itemType_Right = new Vector2[31];
     }
+    // 特定のアイテムタイプのリストを保持するクラス。オブジェクトプールとして機能します。
     [System.Serializable]
     public class Item_Type
     {
         public List<D3Item> itemList = new List<D3Item>();
     }
+    // フロア上のアイテムスロットの使用状況（空き状況）を管理するクラス。
     [System.Serializable]
     public class FloorItemSlot
     {
@@ -32,6 +37,7 @@ public class D3PatternSystem : MonoBehaviour {
     {
         public List<int> item = new List<int>();
     }
+    // 生成するアイテムのプレハブリスト
     public List<GameObject> item_Pref = new List<GameObject>();
     private List<int> disabledItemIndices = new List<int>();
 
@@ -45,6 +51,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     #region Global Variables Building
     //Global Variables Building
+    // 建物の種類（状態）を表す列挙型
     public enum StateBuilding
     {
         Build_1, Build_2, Build_3, Build_4, Null
@@ -99,6 +106,7 @@ public class D3PatternSystem : MonoBehaviour {
     [HideInInspector] public List<Vector3> defaultPosItem_Left = new List<Vector3>(31);
     [HideInInspector] public List<Vector3> defaultPosItem_Middle = new List<Vector3>(31);
     [HideInInspector] public List<Vector3> defaultPosItem_Right = new List<Vector3>(31);
+    // 設定されたアイテムパターンのリスト。Inspectorで設定します。
     public List<SetItem> patternItem = new List<SetItem>();
     private List<Item_Type> item_Type_Script = new List<Item_Type>();
     private List<int> amount_Item_Pattern_Left = new List<int>();
@@ -175,6 +183,8 @@ public class D3PatternSystem : MonoBehaviour {
 		public bool[] floor_Slot_Left, floor_Slot_Right;	
 	}
 
+    // 実行時に生成・管理されるフロアキューの要素。
+    // フロアオブジェクト自体や、その上に配置されたアイテム・建物への参照を保持します。
     [System.Serializable]
 	public class QueueFloor{
 		public Floor floorClass;
@@ -201,6 +211,7 @@ public class D3PatternSystem : MonoBehaviour {
     private List<FloorItemSlot> floor_item_Slot = new List<FloorItemSlot>(31);
     private List<FloorItemSlot> floor_item_SlotRocket = new List<FloorItemSlot>(31);
     private List<FloorItemSlot> floor_item_SlotSpecial = new List<FloorItemSlot>(31);
+    // アクティブなフロアのリスト（キューとして機能し、古いものは後ろへ回される）
     public List<QueueFloor> queneFloor = new List<QueueFloor>();
     private List<D3Floor> floor_Obj = new List<D3Floor>();
 
@@ -402,6 +413,7 @@ public class D3PatternSystem : MonoBehaviour {
 
 	void Start(){
 		
+        // 変数の初期設定（デフォルト位置など）
         SettingVariableFirst();
         instance = this;
 
@@ -417,6 +429,7 @@ public class D3PatternSystem : MonoBehaviour {
                 }
             }
         }
+        // オブジェクトプールの生成と初期化を開始
 		GenerateObjectPool();
 		if (ItemsPool != null && BuildingPool != null && GeneratedPatternPool != null)
 		{
@@ -636,6 +649,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     private void Update()
     {
+        // 特定の距離でオブジェクトを生成する機能の制御
         if (EnabledDistanceToInstantiateObject)
         {
             if (ItemsGenerated < CantItems)
@@ -644,11 +658,13 @@ public class D3PatternSystem : MonoBehaviour {
                 {
                     if (D3Controller.instace && !D3GameAttribute.gameAttribute.pause)
                     {
+                        // プレイヤーの移動距離を加算（スプリントやスペシャルモードでない場合）
                         if (!D3Controller.instace.isSprint && !D3Controller.instace.IsSpecial)
                         {
                             Distance += D3GameAttribute.gameAttribute.speed * Time.deltaTime;
                         }
                         
+                        // 指定距離に到達したら新しいオブジェクト群を生成するための処理
                         if ((int)Distance == (ListItemsToInstantiate[ItemsGenerated].DistanceToInstantiateObject - 60))
                         {
                             if (ItemsGenerated < CantItems)
@@ -668,6 +684,7 @@ public class D3PatternSystem : MonoBehaviour {
 
         if (D3Controller.instace)
         {
+            // スプリントモード時のアイテム（ロケットアイテムなど）の表示・非表示切り替え
             if (D3Controller.instace.isSprint)
             {
                 for (int a = 0; queneFloor.Count > a; a++)
@@ -689,6 +706,7 @@ public class D3PatternSystem : MonoBehaviour {
 
             }
 
+            // スペシャルモード（巨大化など）時の環境切り替え（Skybox変更、スペシャルアイテム表示）
             if (D3Controller.instace.IsSpecial)
             {
                 if (!SpecialtInUse && ChangueSkybox && SkyBoxForSpecialtPatternSystem != null)
@@ -701,6 +719,7 @@ public class D3PatternSystem : MonoBehaviour {
                     RenderSettings.skybox = SkyBoxForSpecialtPatternSystem;
                 }
 
+                // 通常アイテムを隠し、スペシャル用アイテムを表示
                 for (int a = 0; queneFloor.Count > a; a++)
                 {
                     instance.queneFloor[a].floorObj.UseFloorSpecial();
@@ -725,6 +744,7 @@ public class D3PatternSystem : MonoBehaviour {
             }
             else
             {
+                // 通常モードへの復帰
                 if (!DefaultInUse && ChangueSkybox && SkyBoxForDefaultPatternSystem != null)
                 {
                     
@@ -760,6 +780,7 @@ public class D3PatternSystem : MonoBehaviour {
 
         }
     }
+    // オブジェクトプールを生成する関数。Hierarchy上にフォルダ（親オブジェクト）を作成します。
     public void GenerateObjectPool()
     {
         GameObject Pool1 = new GameObject("Pool1");
@@ -781,6 +802,7 @@ public class D3PatternSystem : MonoBehaviour {
     }
     IEnumerator CalAmountItem(){
 		//25%
+        // パターンから必要となるアイテム数を計算し、プールする数を決定するコルーチン
 		ConvertPatternToItemTpyeSet();
 		itemTypeMax = new SetFloatItemType();
 		int i = 0;
@@ -1409,6 +1431,7 @@ public class D3PatternSystem : MonoBehaviour {
 		StartCoroutine(SetPosStarter());
 	}
 	
+	// ゲーム開始時のフロアの配置を行うコルーチン
 	IEnumerator SetPosStarter(){
         //100%
         Vector3 pos = Vector3.zero;
@@ -1496,6 +1519,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     }
 	
+	// プレイヤーが一定距離進むのを待ち、フロアを更新（リサイクル）するコルーチン
 	IEnumerator WaitCheckFloor(){
 		while(colSpawnCheck.isCollision == false){
 			yield return 0;
@@ -1509,6 +1533,7 @@ public class D3PatternSystem : MonoBehaviour {
 
 	}
 	
+	// フロアの位置を移動させ、新しいパターン（アイテム・建物）を適用するコルーチン
 	IEnumerator SetPosFloor(){
         
         Vector3 pos = Vector3.zero;
@@ -1614,6 +1639,7 @@ public class D3PatternSystem : MonoBehaviour {
 		yield return 0;
 	}
 
+    // フロアに建物やアイテムをランダムなパターンに基づいて追加するコルーチン
     IEnumerator AddBuilding() {
         QueueFloor qFloor = queneFloor[0];
         queneFloor.RemoveRange(0, 1);
@@ -1808,6 +1834,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     // Function Call
     #region Function Call
+    // フロアに対して、選択されたパターンに基づき左・右の建物を追加する処理
     void AddBuildingToFloor(QueueFloor floor){
 		
 		randomPattern = Random.Range(0, patternBuilding.Count);

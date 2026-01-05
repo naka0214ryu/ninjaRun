@@ -404,6 +404,7 @@ public class D3Controller : MonoBehaviour {
         // 敵の弾に当たった場合のダメージ処理
         if (col.CompareTag("EnemyBullet"))
         {
+            D3SoundManager.instance.PlayingSound("HitOBJ");
             Destroy(col.gameObject);
             TakeDamage(1);
         }
