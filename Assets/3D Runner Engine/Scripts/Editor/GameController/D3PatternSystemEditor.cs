@@ -21,6 +21,8 @@ public class D3PatternSystemEditor : Editor
 
         GUILayout.EndVertical();
 
+        DrawDefaultInspector();
+
 
     }
 }

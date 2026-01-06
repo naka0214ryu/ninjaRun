@@ -137,6 +137,12 @@ public class D3PatternSystem : MonoBehaviour {
     private List<GameObject> item_ObjRocket = new List<GameObject>();
     private SetFloatItemType itemTypeMaxRocket;
     private int randomItemRocket;
+    private int currentPatternGroupBaseIndex = -1;
+    private int patternsPlayedInGroup = 1;
+
+    public int maxPatternGroups = 5;
+    private int generatedGroupCount = 0;
+    private int floorsPassedAfterMax = 0;
 
     #endregion
 
@@ -1646,30 +1652,38 @@ public class D3PatternSystem : MonoBehaviour {
         int i = 0;
         randomPattern = Random.Range(0, patternBuilding.Count);
         randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
-        randomItem = Random.Range(0, patternItem.Count);
-
-       
-
-        while (randomItem <= 1)
+        if (patternItem.Count > 0)
         {
-            randomItem = Random.Range(0, patternItem.Count);
+            if (patternsPlayedInGroup >= 3)
+            {
+                currentPatternGroupBaseIndex = Random.Range(0, 3) * 3;
+                patternsPlayedInGroup = 0;
+                generatedGroupCount++; 
+            }
+            randomItem = currentPatternGroupBaseIndex + patternsPlayedInGroup;
+            patternsPlayedInGroup++;
+            if (randomItem >= patternItem.Count) randomItem = 0;
         }
 		randomItemRocket = Random.Range(0, patternItemRocket.Count);
 
-        while (i < building_Script.Count){
-			int j = 0;
-			while(j < patternBuilding[randomPattern].stateBuilding_Left.Length){
-				CheckAddBuilding_Left(i,j,qFloor);
-				j++;
-			}
-			j = 0;
-			while(j < patternBuilding[randomPattern].stateBuilding_Right.Length){
-				CheckAddBuilding_Right(i,j,qFloor);
-				j++;
-			}
-			i++;	
-		}
+        if (i < building_Script.Count)
+        {
+            int j = 0;
+            while (j < patternBuilding[randomPattern].stateBuilding_Left.Length)
+            {
+                CheckAddBuilding_Left(i, j, qFloor);
+                j++;
+            }
+            j = 0;
+            while (j < patternBuilding[randomPattern].stateBuilding_Right.Length)
+            {
+                CheckAddBuilding_Right(i, j, qFloor);
+                j++;
+            }
+            i++;
+        }
         i = 0;
+        
         while (i < buildingSpecial_Script.Count)
         {
             int j = 0;
@@ -1686,8 +1700,23 @@ public class D3PatternSystem : MonoBehaviour {
             }
             i++;
         }
-        i = 0;
-		CheckTypeItemFormAdd(qFloor, i);
+
+        if (generatedGroupCount <= maxPatternGroups)
+        {
+            i = 0;
+            CheckTypeItemFormAdd(qFloor, i);
+        }
+        else
+        {
+            floorsPassedAfterMax++;
+            if (floorsPassedAfterMax >= queneFloor.Count)
+            {
+                if (D3GameAttribute.gameAttribute != null)
+                {
+                    D3GameAttribute.gameAttribute.bossTurn = true;
+                }
+            }
+        }
 		qFloor.floorObj.transform.position = posFloorLast;
 		posFloorLast.z += nextPosFloor;
 		queneFloor.Add(qFloor);
@@ -1839,7 +1868,18 @@ public class D3PatternSystem : MonoBehaviour {
 		
 		randomPattern = Random.Range(0, patternBuilding.Count);
         randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
-        randomItem = Random.Range(0, patternItem.Count);
+        if (patternItem.Count > 0)
+        {
+            if (patternsPlayedInGroup >= 3)
+            {
+                currentPatternGroupBaseIndex = Random.Range(0, 3) * 3;
+                patternsPlayedInGroup = 0;
+                generatedGroupCount++;
+            }
+            randomItem = currentPatternGroupBaseIndex + patternsPlayedInGroup;
+            patternsPlayedInGroup++;
+            if (randomItem >= patternItem.Count) randomItem = 0;
+        }
         randomItemRocket = Random.Range(0, patternItemRocket.Count);
         int i = 0;
         while (i < building_Script.Count){
@@ -1875,7 +1915,10 @@ public class D3PatternSystem : MonoBehaviour {
             i++;
         }
         i = 0;
-        CheckTypeItemFormAdd(floor, i);
+        if (generatedGroupCount <= maxPatternGroups)
+        {
+            CheckTypeItemFormAdd(floor, i);
+        }
 	}
 	
 	void ReturnItemWithType(D3Item _item){

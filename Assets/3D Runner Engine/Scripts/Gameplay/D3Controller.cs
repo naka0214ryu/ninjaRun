@@ -191,7 +191,7 @@ public class D3Controller : MonoBehaviour {
             visible = !visible;
             foreach (var r in playerRenderers)
             {
-                 r.enabled = visible;
+                 if (r != null) r.enabled = visible;
             }
             yield return new WaitForSeconds(0.2f);
         }
@@ -199,7 +199,7 @@ public class D3Controller : MonoBehaviour {
         // 終了時に表示を確認
         foreach (var r in playerRenderers)
         {
-            r.enabled = true;
+            if (r != null) r.enabled = true;
         }
 
         isInvincible = false;
