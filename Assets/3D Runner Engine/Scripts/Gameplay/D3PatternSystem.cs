@@ -1666,7 +1666,7 @@ public class D3PatternSystem : MonoBehaviour {
         }
 		randomItemRocket = Random.Range(0, patternItemRocket.Count);
 
-        if (i < building_Script.Count)
+        while (i < building_Script.Count)
         {
             int j = 0;
             while (j < patternBuilding[randomPattern].stateBuilding_Left.Length)

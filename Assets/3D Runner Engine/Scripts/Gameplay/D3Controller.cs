@@ -149,7 +149,7 @@ public class D3Controller : MonoBehaviour {
 	bool StopPlayer = false;
 
     // 体力システム
-    public int maxLife = 3;
+    private int maxLife = 30;
     public int currentLife;
     public float invincibilityDuration = 2.0f;
     private bool isInvincible = false;
