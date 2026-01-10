@@ -9,6 +9,9 @@ public class EnemyController : MonoBehaviour
 
     private Vector3 lastPosition;
 
+    public bool isTriggered = false; // Trigger範囲内か
+    public bool isTooClose = false;  // プレイヤーに近すぎるか
+
     void Start()
     {
         lastPosition = transform.position;
@@ -29,6 +32,10 @@ public class EnemyController : MonoBehaviour
     public void ResetEnemy()
     {
         hp = maxHp > 0 ? maxHp : 3; // maxHpが不正なら3にする
+        isTriggered = false;
+        isTooClose = false;
+        if (EnemyDistanceManager.instance != null) 
+            EnemyDistanceManager.instance.UnregisterEnemy(this);
 
         var col = GetComponent<Collider>();
         if (col != null) col.enabled = true;
@@ -46,8 +53,19 @@ public class EnemyController : MonoBehaviour
         ResetEnemy();
     }
 
+    public void SetTooClose(bool tooClose)
+    {
+        isTooClose = tooClose;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
+        if (other.CompareTag("EnemyStartUp"))
+        {
+            isTriggered = true;
+            if (EnemyDistanceManager.instance != null) 
+                EnemyDistanceManager.instance.RegisterEnemy(this);
+        }
 
         if (other.CompareTag("PlayerBullet"))
         {
@@ -69,6 +87,16 @@ public class EnemyController : MonoBehaviour
                     r.enabled = false;
                 }
             }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("EnemyStartUp"))
+        {
+            isTriggered = false;
+            if (EnemyDistanceManager.instance != null) 
+                EnemyDistanceManager.instance.UnregisterEnemy(this);
         }
     }
 }

@@ -1701,7 +1701,7 @@ public class D3PatternSystem : MonoBehaviour {
             i++;
         }
 
-        if (generatedGroupCount <= maxPatternGroups)
+        if (generatedGroupCount < maxPatternGroups)
         {
             i = 0;
             CheckTypeItemFormAdd(qFloor, i);

@@ -762,225 +762,218 @@ public class D3GUIManager : MonoBehaviour
 		anim.SetTrigger(_disappearTrigger);
 	}
 
-	void Update()
-	{
-		if (Application.isPlaying == false)
-		{
-			if (calOnGUI == null)
-			{
-				calOnGUI = GetComponent<D3CalOnGUI>();
-			}
-		}
-		else
-		{
-			if (D3PatternSystem.instance.loadingComplete == true)
-			{
-				InGameGui.SetActive(true);
-				CoinTObj.SetActive(true);
-				LifeTObj.SetActive(true);
-				if (D3GameAttribute.gameAttribute.UseStartSystem)
-				{
-					if ((int)D3GameAttribute.gameAttribute.distance > GetStart1)
-					{
-						if (!StartON1.activeSelf)
-							StartON1.SetActive(true);
-					}
-					if ((int)D3GameAttribute.gameAttribute.distance > Getstart2)
-					{
-						if (!StartON2.activeSelf)
-							StartON2.SetActive(true);
-					}
-					if ((int)D3GameAttribute.gameAttribute.distance > Getstart3)
-					{
-						if (!StartON3.activeSelf)
-						{
+    void Update()
+    {
+        if (Application.isPlaying == false)
+        {
+            if (calOnGUI == null)
+            {
+                calOnGUI = GetComponent<D3CalOnGUI>();
+            }
+        }
+        else
+        {
+            if (D3PatternSystem.instance.loadingComplete == true)
+            {
+                InGameGui.SetActive(true);
+                CoinTObj.SetActive(true);
+                LifeTObj.SetActive(true);
+                if (D3GameAttribute.gameAttribute.UseStartSystem)
+                {
+                    if ((int)D3GameAttribute.gameAttribute.distance > GetStart1)
+                    {
+                        if (!StartON1.activeSelf)
+                            StartON1.SetActive(true);
+                    }
+                    if ((int)D3GameAttribute.gameAttribute.distance > Getstart2)
+                    {
+                        if (!StartON2.activeSelf)
+                            StartON2.SetActive(true);
+                    }
+                    if ((int)D3GameAttribute.gameAttribute.distance > Getstart3)
+                    {
+                        if (!StartON3.activeSelf)
+                        {
                             StartON3.SetActive(true);
                         }
-						if (D3GameController.instace && D3GameAttribute.gameAttribute)
-						{
-							if (!D3GameAttribute.gameAttribute.bossTurn)
-                            {
-                                D3GameAttribute.gameAttribute.bossTurn = true;
-                            }
 
+
+                        if ((int)D3GameAttribute.gameAttribute.distance < GetStart1)
+                        {
+                            Textdistance.text = (int)D3GameAttribute.gameAttribute.distance + " / " + D3GameAttribute.gameAttribute.ScoreToWin.ToString();
+                        }
+                        if (StartON1.activeSelf)
+                        {
+                            Textdistance.text = (int)D3GameAttribute.gameAttribute.distance + " / " + Getstart2.ToString();
+                        }
+                        if (StartON2.activeSelf)
+                        {
+                            Textdistance.text = (int)D3GameAttribute.gameAttribute.distance + " / " + Getstart3.ToString();
                         }
 
                     }
-
-					if ((int)D3GameAttribute.gameAttribute.distance < GetStart1)
-					{
-                        Textdistance.text = (int)D3GameAttribute.gameAttribute.distance +" / " +D3GameAttribute.gameAttribute.ScoreToWin.ToString();
-					}
-					if (StartON1.activeSelf)
-					{
-                        Textdistance.text = (int)D3GameAttribute.gameAttribute.distance + " / " + Getstart2.ToString(); 
-					}
-					if (StartON2.activeSelf)
-					{
-                        Textdistance.text = (int)D3GameAttribute.gameAttribute.distance + " / " + Getstart3.ToString();
-					}
-
-				}
-				else {
-                    if (D3GameAttribute.gameAttribute.UseRandomScore)
+                    else
                     {
-                        Textdistance.text = (int)D3GameAttribute.gameAttribute.distance + " / " + D3GameAttribute.gameAttribute.ScoreToWin.ToString();
+                        if (D3GameAttribute.gameAttribute.UseRandomScore)
+                        {
+                            Textdistance.text = (int)D3GameAttribute.gameAttribute.distance + " / " + D3GameAttribute.gameAttribute.ScoreToWin.ToString();
+                        }
+                        if (!D3GameAttribute.gameAttribute.UseRandomScore)
+                        {
+                            Textdistance.text = TextScore + (int)D3GameAttribute.gameAttribute.distance;
+                        }
                     }
-                    if (!D3GameAttribute.gameAttribute.UseRandomScore)
+
+
+                    ButtonHoverBoard.gameObject.SetActive(true);
+                    CoinT.text = D3GameAttribute.gameAttribute.Totalcoin.ToString();
+                    LifeT.text = D3GameAttribute.gameAttribute.lifeSave.ToString();
+                    TextCoinCollect.text = "" + D3GameAttribute.gameAttribute.coin;
+
+
+                    if (D3Controller.instace != null)
                     {
-                        Textdistance.text = TextScore + (int)D3GameAttribute.gameAttribute.distance;
+                        CantHoverBoard.text = D3GameAttribute.gameAttribute.HoveBoard.ToString();
+
+                        if (D3GameAttribute.gameAttribute.HoveBoard > 0 || !D3Controller.instace.IsHoverboard || !D3Controller.instace.isSprint)
+                        {
+                            if (!ButtonHoverBoard.interactable)
+                            {
+                                ButtonHoverBoard.interactable = true;
+                            }
+
+
+                            for (int i = 0; menuButtonSet.Count > i; i++)
+                            {
+                                if (menuButtonSet[i].buttonType == ButtonType.pause)
+                                {
+                                    if (!menuButtonSet[i].button.interactable)
+                                    {
+                                        menuButtonSet[i].button.interactable = true;
+                                    }
+
+                                }
+                            }
+                        }
+
+                        if (D3GameAttribute.gameAttribute.HoveBoard <= 0 || D3Controller.instace.IsHoverboard || D3Controller.instace.isSprint || D3Controller.instace.IsSpecial)
+                        {
+                            if (ButtonHoverBoard.interactable)
+                            {
+                                ButtonHoverBoard.interactable = false;
+                            }
+                        }
+
+                        if (D3Controller.instace.isSprint)
+                        {
+                            for (int i = 0; menuButtonSet.Count > i; i++)
+                            {
+                                if (menuButtonSet[i].buttonType == ButtonType.pause)
+                                {
+                                    if (menuButtonSet[i].button.interactable)
+                                    {
+                                        menuButtonSet[i].button.interactable = false;
+                                    }
+                                }
+                            }
+                        }
+
+                        for (int i = 0; i < itemStateSet.Count; i++)
+                        {
+                            if (itemStateSet[i].itemType == D3Item.TypeItem.ItemJump)
+                            {
+                                if (D3Controller.instace.timeJump > 0)
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(true);
+                                    ShowGUI(i, D3Controller.instace.timeJump);
+                                }
+                                else
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(false);
+                                }
+                            }
+
+                            if (itemStateSet[i].itemType == D3Item.TypeItem.ItemMagnet)
+                            {
+                                if (D3Controller.instace.timeMagnet > 0)
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(true);
+                                    ShowGUI(i, D3Controller.instace.timeMagnet);
+                                }
+                                else
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(false);
+                                }
+                            }
+
+                            if (itemStateSet[i].itemType == D3Item.TypeItem.ItemMultiply)
+                            {
+                                if (D3Controller.instace.timeMultiply > 0)
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(true);
+                                    ShowGUI(i, D3Controller.instace.timeMultiply);
+                                }
+                                else
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(false);
+                                }
+                            }
+
+                            //if (itemStateSet[i].itemType == D3Item.TypeItem.ItemSprint)
+                            //{
+                            //	if (D3Controller.instace.timeSprint > 0)
+                            //	{
+                            //		itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
+                            //		itemStateSet[i].guiText.transform.gameObject.SetActive(true);
+                            //		ShowGUI(i, D3Controller.instace.timeSprint);
+                            //	}
+                            //	else
+                            //	{
+                            //		itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
+                            //		itemStateSet[i].guiText.transform.gameObject.SetActive(false);
+                            //	}
+                            //}
+                            if (itemStateSet[i].itemType == D3Item.TypeItem.ItemShield)
+                            {
+                                if (D3Controller.instace._ImmortalityTime > 0)
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(true);
+                                    ShowGUI(i, D3Controller.instace._ImmortalityTime);
+                                }
+                                else
+                                {
+                                    itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
+                                    itemStateSet[i].guiText.transform.gameObject.SetActive(false);
+                                }
+                            }
+                        }
+                    }
+
+                    for (int i = 0; i < menuButtonSet.Count; i++)
+                    {
+                        CheckTypeButtonActive(i);
+
                     }
                 }
+                else
+                {
+                    TextCoinCollect.text = "";
+                    Textdistance.text = "";
+                }
+            }
 
+        }
+    }
 
-				ButtonHoverBoard.gameObject.SetActive(true);
-				CoinT.text = D3GameAttribute.gameAttribute.Totalcoin.ToString();
-				LifeT.text = D3GameAttribute.gameAttribute.lifeSave.ToString();
-				TextCoinCollect.text = "" + D3GameAttribute.gameAttribute.coin;
-
-
-				if (D3Controller.instace != null)
-				{
-					CantHoverBoard.text = D3GameAttribute.gameAttribute.HoveBoard.ToString();
-
-					if (D3GameAttribute.gameAttribute.HoveBoard > 0 || !D3Controller.instace.IsHoverboard || !D3Controller.instace.isSprint)
-					{
-						if (!ButtonHoverBoard.interactable)
-						{
-							ButtonHoverBoard.interactable = true;
-						}
-
-
-						for (int i = 0; menuButtonSet.Count > i; i++)
-						{
-							if (menuButtonSet[i].buttonType == ButtonType.pause)
-							{
-								if (!menuButtonSet[i].button.interactable)
-								{
-									menuButtonSet[i].button.interactable = true;
-								}
-
-							}
-						}
-					}
-
-					if (D3GameAttribute.gameAttribute.HoveBoard <= 0 || D3Controller.instace.IsHoverboard || D3Controller.instace.isSprint || D3Controller.instace.IsSpecial)
-					{
-						if (ButtonHoverBoard.interactable)
-						{
-							ButtonHoverBoard.interactable = false;
-						}
-					}
-
-					if (D3Controller.instace.isSprint)
-					{
-						for (int i = 0; menuButtonSet.Count > i; i++)
-						{
-							if (menuButtonSet[i].buttonType == ButtonType.pause)
-							{
-								if (menuButtonSet[i].button.interactable)
-								{
-									menuButtonSet[i].button.interactable = false;
-								}
-							}
-						}
-					}
-
-					for (int i = 0; i < itemStateSet.Count; i++)
-					{
-						if (itemStateSet[i].itemType == D3Item.TypeItem.ItemJump)
-						{
-							if (D3Controller.instace.timeJump > 0)
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(true);
-								ShowGUI(i, D3Controller.instace.timeJump);
-							}
-							else
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(false);
-							}
-						}
-
-						if (itemStateSet[i].itemType == D3Item.TypeItem.ItemMagnet)
-						{
-							if (D3Controller.instace.timeMagnet > 0)
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(true);
-								ShowGUI(i, D3Controller.instace.timeMagnet);
-							}
-							else
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(false);
-							}
-						}
-
-						if (itemStateSet[i].itemType == D3Item.TypeItem.ItemMultiply)
-						{
-							if (D3Controller.instace.timeMultiply > 0)
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(true);
-								ShowGUI(i, D3Controller.instace.timeMultiply);
-							}
-							else
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(false);
-							}
-						}
-
-						//if (itemStateSet[i].itemType == D3Item.TypeItem.ItemSprint)
-						//{
-						//	if (D3Controller.instace.timeSprint > 0)
-						//	{
-						//		itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
-						//		itemStateSet[i].guiText.transform.gameObject.SetActive(true);
-						//		ShowGUI(i, D3Controller.instace.timeSprint);
-						//	}
-						//	else
-						//	{
-						//		itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
-						//		itemStateSet[i].guiText.transform.gameObject.SetActive(false);
-						//	}
-						//}
-						if (itemStateSet[i].itemType == D3Item.TypeItem.ItemShield)
-						{
-							if (D3Controller.instace._ImmortalityTime > 0)
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(true);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(true);
-								ShowGUI(i, D3Controller.instace._ImmortalityTime);
-							}
-							else
-							{
-								itemStateSet[i].guiTexture.transform.gameObject.SetActive(false);
-								itemStateSet[i].guiText.transform.gameObject.SetActive(false);
-							}
-						}
-                    }
-				}
-
-				for (int i = 0; i < menuButtonSet.Count; i++)
-				{
-					CheckTypeButtonActive(i);
-
-				}
-			}
-			else
-			{
-				TextCoinCollect.text = "";
-				Textdistance.text = "";
-			}
-		}
-
-	}
-
-	void RestartStart()
-	{
+    void RestartStart()
+    {
         if (StartON1 != null)
         {
             StartON1.SetActive(false);

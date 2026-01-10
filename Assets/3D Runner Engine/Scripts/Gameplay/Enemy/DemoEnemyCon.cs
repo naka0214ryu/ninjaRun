@@ -3,53 +3,32 @@ using UnityEngine;
 public class DemoEnemyCon : MonoBehaviour
 {
     public GameObject enemyBulletPrefab;
-    private EnemyController enemyController;
     public float shootInterval = 2.0f; // 発射間隔
     private float bulletSpacing = 1f; // 弾と弾の間隔
-
     private float shootTimer;
-    private bool canShoot = false;
+    EnemyController enemyController;
 
     void Start()
     {
-        shootTimer = shootInterval;
-
         enemyController = GetComponent<EnemyController>();
+        if (enemyController != null)
+        {
+            shootTimer = shootInterval; // 最初はすぐに撃てるようにする、あるいは待つなら0
+        }
     }
 
     void Update()
     {
-        // 発射可能な状態なら弾を打ちタイマーを進める
-        if (canShoot)
-        {
-            shootTimer += Time.deltaTime;
-            if (shootTimer >= shootInterval)
-            {
-                Shoot();
-                shootTimer = 0;
-            }
-        }
+        // 発射ロジック
+        if (!enemyController.isTriggered) return;
+        if (enemyController.isTooClose) return;
+        if (enemyController.hp <= 0) return;
 
-        // 敵のHPが0以下になったら発射を停止
-        if (enemyController.hp <= 0)
+        shootTimer += Time.deltaTime;
+        if (shootTimer >= shootInterval)
         {
-            canShoot = false; // 敵が倒れたら発射を停止
-        }
-    }
-
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("EnemyStartUp"))
-        {
-            canShoot = true; // 敵が有効範囲に入ったら発射を開始
-        }
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("EnemyStartUp"))
-        {
-            canShoot = false; // 敵が有効範囲から出たら発射を停止
+            Shoot();
+            shootTimer = 0;
         }
     }
 
@@ -66,13 +45,8 @@ public class DemoEnemyCon : MonoBehaviour
             {
                 // i=0:-2, i=1:-1, i=2:0, i=3:1, i=4:2 のオフセット
                 float offset = (i - 2) * bulletSpacing;
-                
-                // 真横(transform.right)にずらす。敵がY軸反転してるかもしれないので要調整だが、
-                // 基本的には transform.right でローカル座標系の右へずれる。
-                // 弾は後ろ向き(180度回転)に飛ぶので、敵から見て右(Playerから見て左)はずらす方向として正しいか確認が必要だが、
-                // とりあえず横一列になればOK。
-                Vector3 spawnPos = basePos + transform.right * offset;
 
+                Vector3 spawnPos = basePos + transform.right * offset;
                 Instantiate(enemyBulletPrefab, spawnPos, rot);
             }
         }

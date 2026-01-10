@@ -28,6 +28,12 @@ public class D3Controller : MonoBehaviour {
 	public D3CoinRotation coinRotate;
 	public GameObject magnetCollider;
 	public float speedMove = 5;
+    
+    [Header("Slow Motion Settings")]
+    private float slowMotionSpeed = 2.0f; // 低速時の速度
+    private float speedChangeValue = 0.4f; // 1フレームあたりの速度変化量
+    private float slowMotionTriggerDuration = 0.2f; // 長押し判定の秒数
+    private float _currentPressDuration = 0.0f;
 	public float gravity = 20;
 	public float jumpValue = 8;
 	public bool useImmortalityOnInit = true;
@@ -203,7 +209,6 @@ public class D3Controller : MonoBehaviour {
         }
 
         isInvincible = false;
-        // Note: IsImmortality is handled in Update loop by _ImmortalityTime
     }
 
     public void LoadData()
@@ -573,6 +578,11 @@ public class D3Controller : MonoBehaviour {
             transform.position = D3GameController.instace.posStart;
         }
 		LoadData();
+        // Reset speed immediately to avoid transition
+        if (D3GameAttribute.gameAttribute != null)
+        {
+            speedMove = D3GameAttribute.gameAttribute.speed;
+        }
         StopAllCoroutines();
         StartCoroutine(UpdateAction());
     }
@@ -907,8 +917,36 @@ public class D3Controller : MonoBehaviour {
         animationManager.PauseOff();
 	}
 
-	private void MoveForward() {
-		speedMove = D3GameAttribute.gameAttribute.speed;
+	private void MoveForward() 
+    {
+        // スローモーション入力の処理
+        if (Input.GetMouseButton(0))
+        {
+            _currentPressDuration += Time.deltaTime;
+        }
+        else
+        {
+            _currentPressDuration = 0;
+        }
+
+        // Calculate Target Speed
+        float targetSpeed = D3GameAttribute.gameAttribute.speed;
+        if (_currentPressDuration >= slowMotionTriggerDuration)
+        {
+            targetSpeed = slowMotionSpeed;
+        }
+
+        // 速度変化
+        if (speedMove < targetSpeed)
+        {
+            speedMove += speedChangeValue;
+            if (speedMove > targetSpeed) speedMove = targetSpeed;
+        }
+        else if (speedMove > targetSpeed)
+        {
+            speedMove -= speedChangeValue;
+            if (speedMove < targetSpeed) speedMove = targetSpeed;
+        }
 
 		if (characterController.isGrounded) {
 			moveDir = Vector3.zero;
