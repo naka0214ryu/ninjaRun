@@ -36,8 +36,8 @@ public class D3Item : MonoBehaviour {
 	public Color colorPattern; // ギズモの色パターン
 	
 	public enum TypeItem{
-		Null, Coin, Obstacle, Obstacle_Roll, ItemJump, ItemSprint, ItemMagnet, ItemMultiply, Moving_Obstacle, ItemShield, NormalEnemy
-        // コイン, 障害物, 回転障害物, ジャンプアイテム, ダッシュアイテム, マグネット, スコア倍率, 動く障害物, シールド, 通常の敵
+		Null, Coin, Obstacle, Obstacle_Roll, ItemJump, ItemSprint, ItemMagnet, ItemMultiply, Moving_Obstacle, ItemShield, NormalEnemy, Demo2Enemy
+        // コイン, 障害物, 回転障害物, ジャンプアイテム, ダッシュアイテム, マグネット, スコア倍率, 動く障害物, シールド, 通常の敵, デモ2敵
     }
 	
 	public TypeItem typeItem;
@@ -150,6 +150,10 @@ public class D3Item : MonoBehaviour {
             }else if (typeItem == TypeItem.NormalEnemy)
             {
                 HideObj();
+                D3SoundManager.instance.PlayingSound("HitOBJ");
+            }else if (typeItem == TypeItem.Demo2Enemy)
+            {
+                HitObstacle();
                 D3SoundManager.instance.PlayingSound("HitOBJ");
             }
         }

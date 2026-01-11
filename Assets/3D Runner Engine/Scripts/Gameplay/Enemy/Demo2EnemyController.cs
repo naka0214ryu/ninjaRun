@@ -8,6 +8,8 @@ public class Demo2EnemyController : MonoBehaviour
     private float shootTimer;
     private EnemyController enemyController;
 
+    private int rotateDir = 1; // ← 追加（1 / -1 を交互）
+
     void Start()
     {
         enemyController = GetComponent<EnemyController>();
@@ -40,6 +42,15 @@ public class Demo2EnemyController : MonoBehaviour
         Quaternion rot =
             transform.rotation * Quaternion.Euler(0, 180, 0);
 
-        Instantiate(enemyBulletPrefab, basePos, rot);
+        GameObject bullet = Instantiate(enemyBulletPrefab, basePos, rot);
+
+        // 子オブジェクトに付いている Rotate を取得
+        Rotate rotate = bullet.GetComponentInChildren<Rotate>();
+        if (rotate != null)
+        {
+            rotate.SetDirection(rotateDir);
+        }
+
+        rotateDir *= -1; // ← 次回は逆回転
     }
 }
