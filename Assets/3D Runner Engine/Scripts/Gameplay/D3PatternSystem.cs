@@ -89,7 +89,7 @@ public class D3PatternSystem : MonoBehaviour {
 
     public List<Vector3> defaultPosBuilding_Left = new List<Vector3>();
     public List<Vector3> defaultPosBuilding_Right = new List<Vector3>();
-    [HideInInspector] public List<SetBuilding> patternBuilding = new List<SetBuilding>();
+    public List<SetBuilding> patternBuilding = new List<SetBuilding>();
 
     private List<D3Building> building_Script = new List<D3Building>();
     private int[] maxAmountBuilding;
@@ -1656,7 +1656,8 @@ public class D3PatternSystem : MonoBehaviour {
         {
             if (patternsPlayedInGroup >= 3)
             {
-                currentPatternGroupBaseIndex = Random.Range(0, 3) * 3;
+                int maxGroups = (patternItem.Count + 2) / 3;
+                currentPatternGroupBaseIndex = Random.Range(0, maxGroups) * 3;
                 patternsPlayedInGroup = 0;
                 generatedGroupCount++; 
             }
@@ -1872,7 +1873,8 @@ public class D3PatternSystem : MonoBehaviour {
         {
             if (patternsPlayedInGroup >= 3)
             {
-                currentPatternGroupBaseIndex = Random.Range(0, 3) * 3;
+                int maxGroups = (patternItem.Count + 2) / 3;
+                currentPatternGroupBaseIndex = Random.Range(0, maxGroups) * 3;
                 patternsPlayedInGroup = 0;
                 generatedGroupCount++;
             }

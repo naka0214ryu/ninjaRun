@@ -14,6 +14,7 @@ public class D3ControllerEditor : Editor
     public Object targetPref;
 
     SerializedObject TargetS;
+    bool showDefaultInspector = false;
 
 
     private void OnEnable()
@@ -119,6 +120,27 @@ public class D3ControllerEditor : Editor
                 GUILayout.Space(10f);
                 itemTarget.AddShieldTimeMax = EditorGUILayout.FloatField("Max Add Shield Time: ", itemTarget.AddShieldTimeMax);
 
+
+                GUILayout.Space(10f);
+                GUILayout.EndVertical();
+
+                GUILayout.Space(10f);
+                GUILayout.BeginVertical("GroupBox", GUILayout.ExpandWidth(true));
+                GUILayout.Space(10f);
+                GUILayout.Label("Health Settings", style);
+                EditorGUILayout.TextArea("Health, Invincibility, and Visuals", GUI.skin.GetStyle("HelpBox"));
+
+                GUILayout.Space(10f);
+                itemTarget.maxHp = EditorGUILayout.IntField("Max HP: ", itemTarget.maxHp);
+                itemTarget.currentHp = EditorGUILayout.IntField("Current HP: ", itemTarget.currentHp);
+
+                GUILayout.Space(10f);
+                itemTarget.invincibilityDuration = EditorGUILayout.FloatField("Invincibility Duration: ", itemTarget.invincibilityDuration);
+
+                GUILayout.Space(10f);
+                TargetS.Update();
+                EditorGUILayout.PropertyField(TargetS.FindProperty("playerRenderers"), true);
+                TargetS.ApplyModifiedProperties();
 
                 GUILayout.Space(10f);
                 GUILayout.EndVertical();
@@ -339,6 +361,13 @@ public class D3ControllerEditor : Editor
 
                 GUILayout.Space(10f);
                 GUILayout.EndVertical();
+
+                GUILayout.Space(10f);
+                showDefaultInspector = EditorGUILayout.Foldout(showDefaultInspector, "Debug / Raw Inspector");
+                if (showDefaultInspector)
+                {
+                    base.OnInspectorGUI();
+                }
 
 
             }

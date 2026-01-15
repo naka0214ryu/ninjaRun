@@ -7,7 +7,6 @@ using System.Collections.Generic;
 [RequireComponent(typeof(D3AnimationManager))]
 public class D3Controller : MonoBehaviour {
 
-
     private Vector3 oldPointBefore = Vector3.zero;
     public Vector3 GetOldPoint()
     {
@@ -153,13 +152,14 @@ public class D3Controller : MonoBehaviour {
     int FirstLaunchData = 0;
 
 	bool StopPlayer = false;
-
+    
     // 体力システム
-    private int maxLife = 30;
-    public int currentLife;
+    public int maxHp = 30;
+    public int currentHp;
     public float invincibilityDuration = 2.0f;
     private bool isInvincible = false;
     public Renderer[] playerRenderers; // インスペクターで割り当てるか、自動的に検索します
+    PlayerHpBar hpBar;
 
     public void ActivateImmortality()
     {
@@ -418,13 +418,13 @@ public class D3Controller : MonoBehaviour {
     // ダメージを受ける関数
     public void TakeDamage(int damage)
     {
-        if (isInvincible || currentLife <= 0 || IsImmortality) return;
+        if (isInvincible || currentHp <= 0 || IsImmortality) return;
 
-        currentLife -= damage;
+        currentHp -= damage;
         // 互換性のため GameAttribute と同期
         if (D3GameAttribute.gameAttribute != null)
         {
-            D3GameAttribute.gameAttribute.life = currentLife;
+            D3GameAttribute.gameAttribute.life = currentHp;
             D3GameAttribute.gameAttribute.ActiveShakeCamera();
         }
 
@@ -434,10 +434,13 @@ public class D3Controller : MonoBehaviour {
             D3EnemyController.instance.ResetCount();
         }
 
+        // Hpバー変化
+        hpBar.UpdateHpBar();
+
         // プレイヤーの減速
         StartCoroutine(HitSpeedPenalty());
 
-        if (currentLife <= 0)
+        if (currentHp <= 0)
         {
             Dead();
         }
@@ -499,10 +502,17 @@ public class D3Controller : MonoBehaviour {
         }
         
         // ヘルスの初期化
-        currentLife = maxLife;
+        currentHp = maxHp;
         if (D3GameAttribute.gameAttribute != null)
         {
-            D3GameAttribute.gameAttribute.life = currentLife;
+            D3GameAttribute.gameAttribute.life = currentHp;
+        }
+
+        // Hpバー初期セッティング
+        hpBar = FindObjectOfType<PlayerHpBar>();
+        if (hpBar != null)
+        {
+            hpBar.SetUpHpBar(this.gameObject);
         }
 
         _renderers = GetComponentsInChildren<Renderer>();

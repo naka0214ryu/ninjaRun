@@ -94,6 +94,7 @@ public class D3GameController : MonoBehaviour {
             }
             
         }
+
 		yield return 0;
 		StartCoroutine(UpdatePerDistance());
 	}
