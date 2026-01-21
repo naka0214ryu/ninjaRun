@@ -138,6 +138,7 @@ public class D3PatternSystem : MonoBehaviour {
     private SetFloatItemType itemTypeMaxRocket;
     private int randomItemRocket;
     private int currentPatternGroupBaseIndex = -1;
+    private int lastPatternGroupBaseIndex = -1;
     private int patternsPlayedInGroup = 1;
 
     public int maxPatternGroups = 5;
@@ -1654,10 +1655,20 @@ public class D3PatternSystem : MonoBehaviour {
         randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
         if (patternItem.Count > 0)
         {
-            if (patternsPlayedInGroup >= 3)
+            if (patternsPlayedInGroup >= 2)
             {
-                int maxGroups = (patternItem.Count + 2) / 3;
-                currentPatternGroupBaseIndex = Random.Range(0, maxGroups) * 3;
+                int maxGroups = (patternItem.Count + 1) / 2;
+                int newGroupIndex;
+                int attempts = 0;
+                do
+                {
+                    newGroupIndex = Random.Range(0, maxGroups) * 2;
+                    attempts++;
+                } while (maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
+                
+                currentPatternGroupBaseIndex = newGroupIndex;
+                lastPatternGroupBaseIndex = currentPatternGroupBaseIndex;
+
                 patternsPlayedInGroup = 0;
                 generatedGroupCount++; 
             }
@@ -1874,7 +1885,17 @@ public class D3PatternSystem : MonoBehaviour {
             if (patternsPlayedInGroup >= 3)
             {
                 int maxGroups = (patternItem.Count + 2) / 3;
-                currentPatternGroupBaseIndex = Random.Range(0, maxGroups) * 3;
+                int newGroupIndex;
+                int attempts = 0;
+                do
+                {
+                    newGroupIndex = Random.Range(0, maxGroups) * 3;
+                    attempts++;
+                } while (maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
+
+                currentPatternGroupBaseIndex = newGroupIndex;
+                lastPatternGroupBaseIndex = currentPatternGroupBaseIndex;
+
                 patternsPlayedInGroup = 0;
                 generatedGroupCount++;
             }
