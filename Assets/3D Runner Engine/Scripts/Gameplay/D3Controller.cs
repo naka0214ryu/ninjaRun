@@ -447,6 +447,7 @@ public class D3Controller : MonoBehaviour {
         else
         {
             ActivateImmortality();
+            animationManager.PlayDamage();
         }
     }
 
@@ -601,14 +602,14 @@ public class D3Controller : MonoBehaviour {
 		StartCoroutine(UpdateAction());
 	}
 
-    private void FixedUpdate()
+    void FixedUpdate()
     {
         if (transform.position.y < 0f)
         {
             transform.position = new Vector3(transform.position.x, 0f, transform.position.z);
         }
     }
-    private void Update()
+    void Update()
 	{
         if (StopPlayer)
         {

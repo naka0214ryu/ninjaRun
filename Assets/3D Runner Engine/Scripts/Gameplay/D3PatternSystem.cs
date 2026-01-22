@@ -144,6 +144,7 @@ public class D3PatternSystem : MonoBehaviour {
     public int maxPatternGroups = 5;
     private int generatedGroupCount = 0;
     private int floorsPassedAfterMax = 0;
+    private const int PatternGroupSize = 2;
 
     #endregion
 
@@ -1655,14 +1656,14 @@ public class D3PatternSystem : MonoBehaviour {
         randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
         if (patternItem.Count > 0)
         {
-            if (patternsPlayedInGroup >= 2)
+            if (patternsPlayedInGroup >= PatternGroupSize)
             {
-                int maxGroups = (patternItem.Count + 1) / 2;
+                int maxGroups = (patternItem.Count + PatternGroupSize - 1) / PatternGroupSize;
                 int newGroupIndex;
                 int attempts = 0;
                 do
                 {
-                    newGroupIndex = Random.Range(0, maxGroups) * 2;
+                    newGroupIndex = Random.Range(0, maxGroups) * PatternGroupSize;
                     attempts++;
                 } while (maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
                 
@@ -1882,16 +1883,20 @@ public class D3PatternSystem : MonoBehaviour {
         randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
         if (patternItem.Count > 0)
         {
-            if (patternsPlayedInGroup >= 3)
+            // First time initialization or end of group
+            if (currentPatternGroupBaseIndex == -1 || patternsPlayedInGroup >= PatternGroupSize)
             {
-                int maxGroups = (patternItem.Count + 2) / 3;
+                int maxGroups = (patternItem.Count + PatternGroupSize - 1) / PatternGroupSize;
                 int newGroupIndex;
                 int attempts = 0;
+                
+                // If it's the very first run (currentPatternGroupBaseIndex == -1), just pick any group
+                // If it's a subsequent run, try to avoid the same group twice
                 do
                 {
-                    newGroupIndex = Random.Range(0, maxGroups) * 3;
+                    newGroupIndex = Random.Range(0, maxGroups) * PatternGroupSize;
                     attempts++;
-                } while (maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
+                } while (currentPatternGroupBaseIndex != -1 && maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
 
                 currentPatternGroupBaseIndex = newGroupIndex;
                 lastPatternGroupBaseIndex = currentPatternGroupBaseIndex;

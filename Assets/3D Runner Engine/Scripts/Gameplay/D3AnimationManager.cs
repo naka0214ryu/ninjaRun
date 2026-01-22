@@ -201,4 +201,9 @@ public class D3AnimationManager : MonoBehaviour {
         m_Animator.PlayInFixedTime("IsCatch");
     }
 
+    public void PlayDamage()
+    {
+        m_Animator.PlayInFixedTime("Damage");
+    }
+
 }
