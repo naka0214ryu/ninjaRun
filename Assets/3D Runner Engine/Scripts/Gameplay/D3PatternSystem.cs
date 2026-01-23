@@ -98,6 +98,7 @@ public class D3PatternSystem : MonoBehaviour {
     private List<SetFloatItemType> _buildingType = new List<SetFloatItemType>();
     private SetFloatItemType buildTypeMax;
     private int randomPattern;
+    private int lastRandomPattern = -1;
 
     #endregion
 
@@ -181,6 +182,7 @@ public class D3PatternSystem : MonoBehaviour {
     private List<SetFloatItemType> _buildingSpecialType = new List<SetFloatItemType>();
     private SetFloatItemType buildSpecialTypeMax;
     private int randomPatternbuildingSpecial;
+    private int lastRandomPatternSpecial = -1;
 
     #endregion
 
@@ -1652,8 +1654,21 @@ public class D3PatternSystem : MonoBehaviour {
         QueueFloor qFloor = queneFloor[0];
         queneFloor.RemoveRange(0, 1);
         int i = 0;
-        randomPattern = Random.Range(0, patternBuilding.Count);
-        randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
+        int buildingAttempts = 0;
+        do
+        {
+            randomPattern = Random.Range(0, patternBuilding.Count);
+            buildingAttempts++;
+        } while (patternBuilding.Count > 1 && randomPattern == lastRandomPattern && buildingAttempts < 10);
+        lastRandomPattern = randomPattern;
+
+        buildingAttempts = 0;
+        do
+        {
+            randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
+            buildingAttempts++;
+        } while (patternBuildingSpecial.Count > 1 && randomPatternbuildingSpecial == lastRandomPatternSpecial && buildingAttempts < 10);
+        lastRandomPatternSpecial = randomPatternbuildingSpecial;
         if (patternItem.Count > 0)
         {
             if (patternsPlayedInGroup >= PatternGroupSize)
@@ -1879,8 +1894,21 @@ public class D3PatternSystem : MonoBehaviour {
     // フロアに対して、選択されたパターンに基づき左・右の建物を追加する処理
     void AddBuildingToFloor(QueueFloor floor){
 		
-		randomPattern = Random.Range(0, patternBuilding.Count);
-        randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
+		int buildingAttempts = 0;
+        do
+        {
+            randomPattern = Random.Range(0, patternBuilding.Count);
+            buildingAttempts++;
+        } while (patternBuilding.Count > 1 && randomPattern == lastRandomPattern && buildingAttempts < 10);
+        lastRandomPattern = randomPattern;
+
+        buildingAttempts = 0;
+        do
+        {
+            randomPatternbuildingSpecial = Random.Range(0, patternBuildingSpecial.Count);
+            buildingAttempts++;
+        } while (patternBuildingSpecial.Count > 1 && randomPatternbuildingSpecial == lastRandomPatternSpecial && buildingAttempts < 10);
+        lastRandomPatternSpecial = randomPatternbuildingSpecial;
         if (patternItem.Count > 0)
         {
             // First time initialization or end of group
