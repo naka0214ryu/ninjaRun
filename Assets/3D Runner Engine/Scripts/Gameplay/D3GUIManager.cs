@@ -14,6 +14,10 @@ public class D3GUIManager : MonoBehaviour
 	{
 		pause, resume, exit, restart, sumExit
 	}
+    
+    // Boss Warning UI
+    public GameObject BossWarningPanel;
+    public float BossWarningDuration = 3f;
 
 
 	[System.Serializable]
@@ -1016,7 +1020,6 @@ public class D3GUIManager : MonoBehaviour
             {
                 StartOFF3.SetActive(true);
             }
-
         }
     }
 
@@ -1032,7 +1035,6 @@ public class D3GUIManager : MonoBehaviour
 			D3Controller.instace.ActivateHoverboard();
 
 		}
-
 	}
 
 
@@ -1043,12 +1045,11 @@ public class D3GUIManager : MonoBehaviour
 		{
 			if (D3GameAttribute.gameAttribute.pause == true)
 			{
-				menuButtonSet[i].button.transform.gameObject.SetActive(true);
+                menuButtonSet[i].button.transform.gameObject.SetActive(true);
 			}
 			else
 			{
-				menuButtonSet[i].button.transform.gameObject.SetActive(false);
-
+                menuButtonSet[i].button.transform.gameObject.SetActive(false);
 			}
 		}
 
@@ -1090,7 +1091,7 @@ public class D3GUIManager : MonoBehaviour
 
 		if (menuButtonSet[i].buttonType == ButtonType.sumExit)
 		{
-			if (D3GameAttribute.gameAttribute.life <= 0 && D3GameAttribute.gameAttribute.showSumGUI == true)
+			if ((D3GameAttribute.gameAttribute.life <= 0 && D3GameAttribute.gameAttribute.showSumGUI == true) || (WinGameGui != null && WinGameGui.activeSelf))
 			{
 				menuButtonSet[i].button.transform.gameObject.SetActive(true);
 			}
@@ -1767,6 +1768,32 @@ public class D3GUIManager : MonoBehaviour
             D3EnemyController.instance.statusPlay = true;
             D3EnemyController.instance.ReStart();
 
+        }
+    }
+
+    public void ShowBossWarning(System.Action onComplete)
+    {
+        StartCoroutine(BossWarningRoutine(onComplete));
+    }
+
+    private IEnumerator BossWarningRoutine(System.Action onComplete)
+    {
+        if (BossWarningPanel != null)
+        {
+            BossWarningPanel.SetActive(true);
+            // Optional: Play warning sound here
+        }
+
+        yield return new WaitForSeconds(BossWarningDuration);
+
+        if (BossWarningPanel != null)
+        {
+            BossWarningPanel.SetActive(false);
+        }
+
+        if (onComplete != null)
+        {
+            onComplete.Invoke();
         }
     }
 

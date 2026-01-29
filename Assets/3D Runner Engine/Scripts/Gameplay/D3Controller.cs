@@ -29,7 +29,7 @@ public class D3Controller : MonoBehaviour {
 	public float speedMove = 5;
     
     [Header("Slow Motion Settings")]
-    private float slowMotionSpeed = 2.0f; // 低速時の速度
+    public float slowMotionSpeed = 2.0f; // 低速時の速度
     private float speedChangeValue = 0.4f; // 1フレームあたりの速度変化量
     private float slowMotionTriggerDuration = 0.2f; // 長押し判定の秒数
     private float _currentPressDuration = 0.0f;

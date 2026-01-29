@@ -19,6 +19,8 @@ public class D3GameControllerEditor : Editor
 
         GUILayout.Space(10f);
 
+        DrawDefaultInspector();
+
         GUILayout.EndVertical();
 
 

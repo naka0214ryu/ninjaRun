@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -43,6 +43,12 @@ public class D3GameController : MonoBehaviour {
 
 
     public bool SpawnPlayerOnDead;
+
+    // Boss Battle
+    public GameObject BossPrefab;
+    public float BossSpawnDistance = 1000f;
+    private bool bossSequenceStarted = false;
+
     void Start(){
 		if(Application.isPlaying == true){
 			selectPlayer = PlayerPrefs.GetInt("SelectPlayer");
@@ -183,6 +189,50 @@ public class D3GameController : MonoBehaviour {
 			yield return 0;
 		}
 	}
+
+    void Update()
+    {
+        // Check for Boss Turn Trigger
+        if (D3GameAttribute.gameAttribute != null && D3GameAttribute.gameAttribute.bossTurn && !bossSequenceStarted)
+        {
+            StartCoroutine(StartBossSequence());
+        }
+    }
+
+    IEnumerator StartBossSequence()
+    {
+        bossSequenceStarted = true;
+
+        //敵非表示
+        if (Enemy != null)
+        {
+            Enemy.statusPlay = false;
+            Enemy.HideMesh();
+        }
+
+        //UI表示
+        bool warningComplete = false;
+        if (D3GUIManager.instance != null)
+        {
+            D3GUIManager.instance.ShowBossWarning(() => { warningComplete = true; });
+        }
+        else
+        {
+            warningComplete = true;
+        }
+
+        while (!warningComplete)
+        {
+            yield return null;
+        }
+
+        //ボス出現
+        if (BossPrefab != null)
+        {
+            Vector3 spawnPos = Player.transform.position + new Vector3(0, 0, 20);
+            Instantiate(BossPrefab, spawnPos, Quaternion.identity);
+        }
+    }
 	
 	//reset game
 	public IEnumerator ResetGame(){

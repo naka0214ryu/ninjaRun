@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -42,7 +42,7 @@ public class D3GuiManagerEditor : Editor
 
         if (GuiComponent)
         {
-            GUILayout.Label("UI M�nager", EditorStyles.boldLabel);
+            GUILayout.Label("UI M疣ager", EditorStyles.boldLabel);
 
             scrollPos = EditorGUILayout.BeginScrollView(scrollPos, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
             GUILayout.BeginVertical("GroupBox");
@@ -359,4 +359,6 @@ public class D3GuiManagerEditor : Editor
         }
 
     }
+
+    //DrawDefaultInspector();
 }
