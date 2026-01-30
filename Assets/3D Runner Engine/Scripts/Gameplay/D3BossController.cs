@@ -11,14 +11,16 @@ public class D3BossController : MonoBehaviour
     public float smoothTime = 0.1f;  // スムーズ時間
     public float sideRange = 2f;  // 移動幅 
     public float moveInterval = 2f;  // 移動インターバル
-    
-    public GameObject bulletPrefab;
+
     public float shootInterval = 1.5f;  // 射撃間隔
+    public GameObject bulletPrefab;
 
     private Transform playerTransform;
     private float targetX;
     private float moveTimer;
     private float slowSpeed;  // 減速速度
+
+    private int rotateDir = 1; // ← 追加（1 / -1 を交互）
 
     void Start()
     {
@@ -114,9 +116,18 @@ public class D3BossController : MonoBehaviour
             // EnemyBulletControllerが単純な「前方移動」の場合、プレイヤーを見るように回転させる必要がある
             bullet.transform.LookAt(playerTransform);
 
+            // 子オブジェクトに付いている Rotate を取得
+            Rotate rotate = bullet.GetComponentInChildren<Rotate>();
+            if (rotate != null)
+            {
+                rotate.SetDirection(rotateDir);
+            }
+
             // 既存のEnemyBulletControllerを使用する場合、そのロジックを確認する。
             // 既存のロジックは: transform.Translate(Vector3.forward * speed * Time.deltaTime);
             // したがってLookAtは完璧に機能する。
+
+            rotateDir *= -1; // ← 次回は逆回転
         }
     }
 

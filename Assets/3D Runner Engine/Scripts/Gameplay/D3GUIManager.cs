@@ -1264,7 +1264,12 @@ public class D3GUIManager : MonoBehaviour
 	public void Gameover()
 	{
         D3GameAttribute.gameAttribute.Pause(true);
-        if ((int)D3GameAttribute.gameAttribute.distance >= D3GameAttribute.gameAttribute.ScoreToWin)
+        if (D3GameAttribute.gameAttribute.life <= 0)
+        {
+            NoWinGame();
+            return;
+        }
+        else if ((int)D3GameAttribute.gameAttribute.distance >= D3GameAttribute.gameAttribute.ScoreToWin)
 		{
 			int BestScore = D3GameData.LoadBestScore();
            
