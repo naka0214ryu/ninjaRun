@@ -220,6 +220,25 @@ public class D3GuiManagerEditor : Editor
             GuiComponent.StartON3 = EditorGUILayout.ObjectField("Start ON 3: ", GuiComponent.StartON3, typeof(GameObject), true) as GameObject;
             GUILayout.Space(10f);
 
+            GUILayout.BeginVertical("GroupBox");
+            GUILayout.Space(10f);
+            GUILayout.Label("Boss UI: ", EditorStyles.boldLabel);
+            GUILayout.Space(10f);
+            
+            GuiComponent.BossWarningPanel = EditorGUILayout.ObjectField("Boss Warning Panel: ", GuiComponent.BossWarningPanel, typeof(GameObject), true) as GameObject;
+            GUILayout.Space(10f);
+            GuiComponent.BossWarningDuration = EditorGUILayout.FloatField("Boss Warning Duration: ", GuiComponent.BossWarningDuration);
+            GUILayout.Space(10f);
+            
+            GuiComponent.BossHPPanel = EditorGUILayout.ObjectField("Boss HP Panel: ", GuiComponent.BossHPPanel, typeof(GameObject), true) as GameObject;
+            GUILayout.Space(10f);
+            GuiComponent.BossHPSlider = EditorGUILayout.ObjectField("Boss HP Slider: ", GuiComponent.BossHPSlider, typeof(Slider), true) as Slider;
+            GUILayout.Space(10f);
+            GuiComponent.BossStepText = EditorGUILayout.ObjectField("Boss Step Text: ", GuiComponent.BossStepText, typeof(Text), true) as Text;
+            GUILayout.Space(10f);
+            
+            GUILayout.EndVertical();
+
             GUILayout.EndVertical();
 
             GUILayout.Space(10f);

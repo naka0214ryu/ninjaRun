@@ -4,20 +4,20 @@ using System.Collections;
 
 public class BossController : MonoBehaviour
 {
-    public List<int> maxHpStep = new List<int>();  // ŠeƒXƒeƒbƒv‚ÌÅ‘åHP
+    public List<int> maxHpStep = new List<int>();  // å„ã‚¹ãƒ†ãƒƒãƒ—ã®æœ€å¤§HP
     private int maxStep;
     public int currentStep = 0;
     private int hp;
 
-    public float heightOffset = 0f;  // •‚‚«
-    public float smoothTime = 0.1f;  // ƒXƒ€[ƒYŠÔ
-    public float sideRange = 2f;  // ˆÚ“®• 
-    public float moveInterval = 2f;  // ˆÚ“®ƒCƒ“ƒ^[ƒoƒ‹
+    public float heightOffset = 0f;  // æµ®ã
+    public float smoothTime = 0.1f;  // ã‚¹ãƒ ãƒ¼ã‚ºæ™‚é–“
+    public float sideRange = 2f;  // ç§»å‹•å¹… 
+    public float moveInterval = 2f;  // ç§»å‹•ã‚¤ãƒ³ã‚¿ãƒ¼ãƒãƒ«
 
     private Transform playerTransform;
     private float targetX;
     private float moveTimer;
-    private float slowSpeed;  // Œ¸‘¬‘¬“x
+    private float slowSpeed;  // æ¸›é€Ÿé€Ÿåº¦
 
     void Start()
     {
@@ -28,16 +28,24 @@ public class BossController : MonoBehaviour
 
         if (D3Controller.instace)
         {
-            slowSpeed = D3Controller.instace.slowMotionSpeed; // ƒvƒŒƒCƒ„[‚Ì”¼•ª‚Ì‘¬“x‚ÅŒ¸‘¬
+            slowSpeed = D3Controller.instace.slowMotionSpeed; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åŠåˆ†ã®é€Ÿåº¦ã§æ¸›é€Ÿ
         }
 
         maxStep = maxHpStep.Count;
         hp = maxHpStep[0];
+
+        // UIåˆæœŸåŒ–
+        if (D3GUIManager.instance)
+        {
+            D3GUIManager.instance.ShowBossUI(true);
+            D3GUIManager.instance.UpdateBossHP(hp, maxHpStep[currentStep]);
+            D3GUIManager.instance.UpdateBossStep(currentStep, maxStep);
+        }
     }
 
-    public float MinDistance = 20f;  // Å’Z‹——£ŠÔ
-    public float MaxDistance = 40f;  // Å’·‹——£ŠÔ
-    public float BaseSpeedRatio = 0.9f;  // ‹——£“à‚Å‚Ì‘¬“x”ä—¦
+    public float MinDistance = 20f;  // æœ€çŸ­è·é›¢é–“
+    public float MaxDistance = 40f;  // æœ€é•·è·é›¢é–“
+    public float BaseSpeedRatio = 0.9f;  // è·é›¢å†…ã§ã®é€Ÿåº¦æ¯”ç‡
 
     void Update()
     {
@@ -50,31 +58,31 @@ public class BossController : MonoBehaviour
             return;
         }
 
-        float playerSpeed = D3GameAttribute.gameAttribute.speed;  // ƒvƒŒƒCƒ„[‚Ì‘¬“x
-        float currentDistance = transform.position.z - playerTransform.position.z;  // Œ»İ‚Ì‹——£
-        float bossSpeed = playerSpeed;  // ƒ{ƒX‚Ì‘¬“x
+        float playerSpeed = D3GameAttribute.gameAttribute.speed;  // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é€Ÿåº¦
+        float currentDistance = transform.position.z - playerTransform.position.z;  // ç¾åœ¨ã®è·é›¢
+        float bossSpeed = playerSpeed;  // ãƒœã‚¹ã®é€Ÿåº¦
 
         if (currentDistance <= MinDistance)
         {
-            // ‹ß‚·‚¬I‰Á‘¬
+            // è¿‘ã™ãï¼åŠ é€Ÿ
             bossSpeed = playerSpeed;
         }
         else if (currentDistance >= MaxDistance)
         {
-            // —£‚ê‚·‚¬IŒ¸‘¬
+            // é›¢ã‚Œã™ãï¼æ¸›é€Ÿ
             bossSpeed = slowSpeed;
         }
         else
         {
-            // ’Êí
+            // é€šå¸¸æ™‚
             bossSpeed = playerSpeed * BaseSpeedRatio;
         }
 
-        // Œãi
+        // å¾Œé€²
         Vector3 moveDir = Vector3.forward * bossSpeed * Time.deltaTime;
         transform.Translate(moveDir);
 
-        // cˆÊ’u’²®
+        // ç¸¦ä½ç½®èª¿æ•´
         moveTimer -= Time.deltaTime;
         if (moveTimer <= 0)
         {
@@ -82,7 +90,7 @@ public class BossController : MonoBehaviour
             targetX = Random.Range(-sideRange, sideRange);
         }
 
-        // ‰¡ˆÚ“®
+        // æ¨ªç§»å‹•
         Vector3 currentPos = transform.position;
         float newX = Mathf.Lerp(currentPos.x, targetX, 5f * Time.deltaTime);
         transform.position = new Vector3(newX, transform.position.y, transform.position.z);
@@ -91,12 +99,18 @@ public class BossController : MonoBehaviour
     
     private void OnTriggerEnter(Collider other)
     {
-        // ƒvƒŒƒCƒ„[‚Ì’e‚É“–‚½‚Á‚½ê‡
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å¼¾ã«å½“ãŸã£ãŸå ´åˆ
         if (other.CompareTag("PlayerBullet"))
         {
             hp--;
+            
+            // HP UIæ›´æ–°
+            if (D3GUIManager.instance)
+            {
+                D3GUIManager.instance.UpdateBossHP(hp, maxHpStep[currentStep]);
+            }
 
-            // ’e‚ğíœ
+            // å¼¾ã‚’å‰Šé™¤
             Destroy(other.gameObject);
 
             if (hp <= 0)
@@ -105,23 +119,31 @@ public class BossController : MonoBehaviour
 
                 if (currentStep < maxStep)
                 {
-                    // Ÿ‚ÌƒXƒeƒbƒv‚Ö
+                    // æ¬¡ã®ã‚¹ãƒ†ãƒƒãƒ—ã¸
                     Debug.Log("Boss Step Up: " + currentStep);
                     hp = maxHpStep[currentStep];
+
+                    // UIæ›´æ–° (HP Maxã¨Step)
+                    if (D3GUIManager.instance)
+                    {
+                        D3GUIManager.instance.UpdateBossHP(hp, maxHpStep[currentStep]);
+                        D3GUIManager.instance.UpdateBossStep(currentStep, maxStep);
+                    }
                 }
                 else
                 {
-                    // ƒ{ƒXŒ‚”j
+                    // ãƒœã‚¹æ’ƒç ´
                     if (D3GUIManager.instance)
                     {
+                        D3GUIManager.instance.ShowBossUI(false); // UIéè¡¨ç¤º
                         D3GUIManager.instance.WinGame();
                     }
 
-                    // ƒQ[ƒ€ó‘Ô‚ğXV
+                    // ã‚²ãƒ¼ãƒ çŠ¶æ…‹ã‚’æ›´æ–°
                     if (D3GameAttribute.gameAttribute)
                     {
                         D3GameAttribute.gameAttribute.isPlaying = false;
-                        D3GameAttribute.gameAttribute.bossTurn = false; // ƒ{ƒXíI—¹
+                        D3GameAttribute.gameAttribute.bossTurn = false; // ãƒœã‚¹æˆ¦çµ‚äº†
                     }
 
                     Destroy(gameObject);

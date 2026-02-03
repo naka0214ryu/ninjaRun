@@ -19,6 +19,36 @@ public class D3GUIManager : MonoBehaviour
     public GameObject BossWarningPanel;
     public float BossWarningDuration = 3f;
 
+    // Boss HP UI
+    [Header("Boss HP UI")]
+    public GameObject BossHPPanel;
+    public Slider BossHPSlider;
+    public Text BossStepText;
+
+    public void ShowBossUI(bool active)
+    {
+        if (BossHPPanel) BossHPPanel.SetActive(active);
+    }
+
+    public void UpdateBossHP(int current, int max)
+    {
+        if (BossHPSlider)
+        {
+            BossHPSlider.maxValue = max;
+            BossHPSlider.value = current;
+        }
+    }
+
+    public void UpdateBossStep(int currentStep, int maxStep)
+    {
+        if (BossStepText)
+        {
+            // Calculate remaining lives (steps)
+            int remaining = maxStep - currentStep;
+            BossStepText.text = "x " + remaining.ToString(); 
+        }
+    }
+
 
 	[System.Serializable]
 	public class RectGroup
