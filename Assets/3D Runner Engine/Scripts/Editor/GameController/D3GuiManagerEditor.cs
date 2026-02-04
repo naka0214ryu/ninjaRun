@@ -232,10 +232,14 @@ public class D3GuiManagerEditor : Editor
             
             GuiComponent.BossHPPanel = EditorGUILayout.ObjectField("Boss HP Panel: ", GuiComponent.BossHPPanel, typeof(GameObject), true) as GameObject;
             GUILayout.Space(10f);
-            GuiComponent.BossHPSlider = EditorGUILayout.ObjectField("Boss HP Slider: ", GuiComponent.BossHPSlider, typeof(Slider), true) as Slider;
+            GuiComponent.BossHPImage = EditorGUILayout.ObjectField("Boss HP Image (Filled): ", GuiComponent.BossHPImage, typeof(Image), true) as Image;
             GUILayout.Space(10f);
-            GuiComponent.BossStepText = EditorGUILayout.ObjectField("Boss Step Text: ", GuiComponent.BossStepText, typeof(Text), true) as Text;
-            GUILayout.Space(10f);
+
+            // Draw List for Boss Step Images
+            SerializedObject so = new SerializedObject(GuiComponent);
+            SerializedProperty stringsProperty = so.FindProperty("BossStepImages");
+            EditorGUILayout.PropertyField(stringsProperty, new GUIContent("Boss Step Images"), true);
+            so.ApplyModifiedProperties();
             
             GUILayout.EndVertical();
 

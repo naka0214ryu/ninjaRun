@@ -34,12 +34,11 @@ public class BossController : MonoBehaviour
         maxStep = maxHpStep.Count;
         hp = maxHpStep[0];
 
-        // UI初期化
         if (D3GUIManager.instance)
         {
-            D3GUIManager.instance.ShowBossUI(true);
-            D3GUIManager.instance.UpdateBossHP(hp, maxHpStep[currentStep]);
-            D3GUIManager.instance.UpdateBossStep(currentStep, maxStep);
+             D3GUIManager.instance.ShowBossUI(true);
+             D3GUIManager.instance.UpdateBossHP(hp, maxHpStep[currentStep]);
+             D3GUIManager.instance.UpdateBossStepUI(currentStep, maxStep);
         }
     }
 
@@ -96,6 +95,12 @@ public class BossController : MonoBehaviour
         transform.position = new Vector3(newX, transform.position.y, transform.position.z);
     }
 
+    public void MoveRandom()
+    {
+        targetX = Random.Range(-sideRange, sideRange);
+        moveTimer = moveInterval; // Reset timer to delay next auto-move
+    }
+
     
     private void OnTriggerEnter(Collider other)
     {
@@ -103,8 +108,7 @@ public class BossController : MonoBehaviour
         if (other.CompareTag("PlayerBullet"))
         {
             hp--;
-            
-            // HP UI更新
+
             if (D3GUIManager.instance)
             {
                 D3GUIManager.instance.UpdateBossHP(hp, maxHpStep[currentStep]);
@@ -122,12 +126,11 @@ public class BossController : MonoBehaviour
                     // 次のステップへ
                     Debug.Log("Boss Step Up: " + currentStep);
                     hp = maxHpStep[currentStep];
-
-                    // UI更新 (HP MaxとStep)
+                    
                     if (D3GUIManager.instance)
                     {
+                        D3GUIManager.instance.UpdateBossStepUI(currentStep, maxStep);
                         D3GUIManager.instance.UpdateBossHP(hp, maxHpStep[currentStep]);
-                        D3GUIManager.instance.UpdateBossStep(currentStep, maxStep);
                     }
                 }
                 else
@@ -135,7 +138,7 @@ public class BossController : MonoBehaviour
                     // ボス撃破
                     if (D3GUIManager.instance)
                     {
-                        D3GUIManager.instance.ShowBossUI(false); // UI非表示
+                        D3GUIManager.instance.ShowBossUI(false);
                         D3GUIManager.instance.WinGame();
                     }
 

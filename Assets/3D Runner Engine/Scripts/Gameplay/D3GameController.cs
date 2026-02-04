@@ -229,7 +229,7 @@ public class D3GameController : MonoBehaviour {
         //ボス出現
         if (BossPrefab != null)
         {
-            Vector3 spawnPos = Player.transform.position + new Vector3(0, 0, 20);
+            Vector3 spawnPos = new Vector3(0, 0, 20 + Player.transform.position.z);
             Instantiate(BossPrefab, spawnPos, Quaternion.identity);
         }
     }

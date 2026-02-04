@@ -20,34 +20,9 @@ public class D3GUIManager : MonoBehaviour
     public float BossWarningDuration = 3f;
 
     // Boss HP UI
-    [Header("Boss HP UI")]
     public GameObject BossHPPanel;
-    public Slider BossHPSlider;
-    public Text BossStepText;
-
-    public void ShowBossUI(bool active)
-    {
-        if (BossHPPanel) BossHPPanel.SetActive(active);
-    }
-
-    public void UpdateBossHP(int current, int max)
-    {
-        if (BossHPSlider)
-        {
-            BossHPSlider.maxValue = max;
-            BossHPSlider.value = current;
-        }
-    }
-
-    public void UpdateBossStep(int currentStep, int maxStep)
-    {
-        if (BossStepText)
-        {
-            // Calculate remaining lives (steps)
-            int remaining = maxStep - currentStep;
-            BossStepText.text = "x " + remaining.ToString(); 
-        }
-    }
+    public Image BossHPImage;
+    public List<GameObject> BossStepImages = new List<GameObject>();
 
 
 	[System.Serializable]
@@ -1625,6 +1600,66 @@ public class D3GUIManager : MonoBehaviour
         HeroGui.SetActive(true);
 		UpdateText();
         AppearWindow(HeroGui);
+    }
+
+    // Boss UI Logic
+    public void ShowBossUI(bool active)
+    {
+        if (BossHPPanel)
+        {
+             BossHPPanel.SetActive(active);
+             if (active)
+             {
+                 AppearWindow(BossHPPanel);
+             }
+             else
+             {
+                 DisappearWindow(BossHPPanel);
+             }
+        }
+    }
+
+    public void UpdateBossHP(int currentHp, int maxHp)
+    {
+        if (BossHPImage)
+        {
+            BossHPImage.fillAmount = (float)currentHp / maxHp;
+        }
+    }
+
+    public void UpdateBossStepUI(int currentStep, int maxSteps)
+    {
+        // Example: maxSteps = 3. currentStep starts at 0.
+        // If currentStep = 0, we should see 3 icons (or 2 if we show *extra* lives).
+        // Let's assume we show 1 icon per step remaining including current. 
+        // Or as requested: "Image count decreases as steps progress".
+        
+        for (int i = 0; i < BossStepImages.Count; i++)
+        {
+            if (BossStepImages[i] != null)
+            {
+                 // If we have 3 steps total (0, 1, 2)
+                 // Step 0: Show all? Or show specific ones?
+                 // Let's assume the list size matches maxSteps.
+                 // If currentStep is 0 (first phase), we might want to show all.
+                 // If currentStep becomes 1 (second phase), hide the first one?
+                 
+                 // User requested: "Decrease as steps progress".
+                 // Logic: Enable if index >= currentStep.
+                 // Step 0: Enable 0, 1, 2.
+                 // Step 1: Disable 0, Enable 1, 2.
+                 // Step 2: Disable 0, 1, Enable 2.
+                 
+                 if (i >= currentStep)
+                 {
+                     BossStepImages[i].SetActive(true);
+                 }
+                 else
+                 {
+                     BossStepImages[i].SetActive(false);
+                 }
+            }
+        }
     }
 
     public void OpenRewardWindow()

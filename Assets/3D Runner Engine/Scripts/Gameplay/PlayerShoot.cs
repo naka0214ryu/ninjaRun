@@ -14,7 +14,7 @@ public class PlayerShoot : MonoBehaviour
     // プレイヤーの前方、Z軸方向に35メートル、X軸はプレイヤーとほぼ同じ範囲（少し余裕を持たせる）
     // Physics.OverlapBoxは中心点とハーフサイズを指定するため、中心は前方17.5m、ハーフサイズはZ=17.5
     private Vector3 detectionCenter = new Vector3(0, 0, 17.5f);
-    private Vector3 detectionHalfSize = new Vector3(1f, 5f, 17.5f); // X幅は適宜調整、高さもカバー
+    private Vector3 detectionHalfSize = new Vector3(0.5f, 5f, 17.5f); // X幅は適宜調整、高さもカバー
 
     void Update()
     {
