@@ -47,6 +47,7 @@ public class D3GameController : MonoBehaviour {
     // Boss Battle
     public GameObject BossPrefab;
     public float BossSpawnDistance = 1000f;
+    private float BossStartDelay = 3.0f;
     private bool bossSequenceStarted = false;
 
     void Start(){
@@ -202,6 +203,7 @@ public class D3GameController : MonoBehaviour {
     IEnumerator StartBossSequence()
     {
         bossSequenceStarted = true;
+        yield return new WaitForSeconds(BossStartDelay);
 
         //敵非表示
         if (Enemy != null)

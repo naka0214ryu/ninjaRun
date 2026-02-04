@@ -81,7 +81,7 @@ public class DemoBossCon : MonoBehaviour
         float currentAngle = 0f;
         float angleStep = 10f; 
         
-        float fireRate = 0.05f; // 発射間隔
+        float fireRate = 0.025f; // 発射間隔
         float fireTimer = 0f;
 
         while (currentAngle < targetTotalAngle)
