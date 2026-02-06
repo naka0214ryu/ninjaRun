@@ -119,7 +119,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 49
+  controlID: 119
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 50
+  controlID: 39
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 19
+  controlID: 40
   draggingID: 0
 --- !u!114 &8
 MonoBehaviour:
@@ -273,8 +273,8 @@ MonoBehaviour:
     y: 0
     width: 413
     height: 933
-  m_MinSize: {x: 276, y: 76}
-  m_MaxSize: {x: 4001, y: 4026}
+  m_MinSize: {x: 275, y: 50}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 18}
   m_Panes:
   - {fileID: 18}
@@ -302,8 +302,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 323
-    y: 24
+    x: 322
+    y: 79
     width: 1183
     height: 565
   m_SerializedDataModeController:
@@ -405,7 +405,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 24
+    y: 79
     width: 321
     height: 565
   m_SerializedDataModeController:
@@ -422,9 +422,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 
-      m_LastClickedID: 0
-      m_ExpandedIDs: 16fbffffa6bb000042bc0000aebc0000
+      m_SelectedIDs: bebc0000
+      m_LastClickedID: 48318
+      m_ExpandedIDs: 16fbffffbebc0000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1015,9 +1015,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 1539.772, y: 172.4347, z: 279.2397}
+    m_Target: {x: -7.3468738, y: 1.3558414, z: 626.42664}
     speed: 2
-    m_Value: {x: 0.24730858, y: 1.1672024, z: -0.6400467}
+    m_Value: {x: -7.3468738, y: 1.3558414, z: 626.42664}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1063,13 +1063,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: 0.28491873, y: 0.4427111, z: 0.15064815, w: -0.8366074}
+    m_Target: {x: 0.006216866, y: 0.14611647, z: -0.0010599605, w: 0.9890592}
     speed: 2
-    m_Value: {x: -0.16888984, y: -0.02773438, z: 0.004904103, w: -0.98505086}
+    m_Value: {x: 0.006216426, y: 0.14762737, z: -0.0010694837, w: 0.989023}
   m_Size:
-    m_Target: 626.35016
+    m_Target: 2.8637533
     speed: 2
-    m_Value: 2.6979122
+    m_Value: 2.8637533
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1143,6 +1143,7 @@ MonoBehaviour:
   m_ViewTransforms:
     m_KeySerializationHelper:
     - {fileID: 110785104, guid: b468e53677ceeeb49bcda5deb95250aa, type: 2}
+    - {fileID: 1107919875924815622, guid: 9e1f5ff34d6206748b1c00c0ac321fdd, type: 2}
     m_ValueSerializationHelper:
     - e00: 0.5753225
       e01: 0
@@ -1160,11 +1161,28 @@ MonoBehaviour:
       e31: 0
       e32: 0
       e33: 1
+    - e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: b468e53677ceeeb49bcda5deb95250aa,
+  m_AnimatorController: {fileID: 9100000, guid: 9e1f5ff34d6206748b1c00c0ac321fdd,
     type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: 110785104, guid: b468e53677ceeeb49bcda5deb95250aa, type: 2}
+  - m_Target: {fileID: 1107919875924815622, guid: 9e1f5ff34d6206748b1c00c0ac321fdd,
+      type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}
@@ -1200,7 +1218,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 615
+    y: 670
     width: 1506
     height: 316
   m_SerializedDataModeController:
@@ -1225,7 +1243,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/3D Runner Engine/Scripts/Gameplay/Enemy
+    - Assets/3D Runner Engine
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1235,16 +1253,16 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/3D Runner Engine/Scripts/Gameplay/Enemy
+  - Assets/3D Runner Engine
   m_LastFoldersGridSize: -1
   m_LastProjectPath: D:\Unity\ninjaRun
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 184}
-    m_SelectedIDs: 24f40000
-    m_LastClickedID: 62500
-    m_ExpandedIDs: 000000009a0e0100
+    scrollPos: {x: 0, y: 79}
+    m_SelectedIDs: baf30000
+    m_LastClickedID: 62394
+    m_ExpandedIDs: 00000000b8f30000baf30000bcf30000bef30000c0f30000c2f30000c4f30000c6f30000c8f30000caf30000ccf30000cef3000000ca9a3bffffff7f
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1273,7 +1291,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 000000009a0e0100
+    m_ExpandedIDs: 00000000b8f30000baf30000bcf30000bef30000c0f30000c2f30000c4f30000c6f30000c8f30000caf30000ccf30000cef30000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1390,8 +1408,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1508
-    y: 24
+    x: 1507
+    y: 79
     width: 412
     height: 907
   m_SerializedDataModeController:
@@ -1412,7 +1430,7 @@ MonoBehaviour:
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectInstanceID: -1
-  m_LastVerticalScrollValue: 2376
+  m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
   m_LockTracker:

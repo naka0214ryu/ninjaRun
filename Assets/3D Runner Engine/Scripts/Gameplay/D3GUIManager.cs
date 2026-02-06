@@ -189,6 +189,7 @@ public class D3GUIManager : MonoBehaviour
     public GameObject ImgInfoToRun;
     void Start()
     {
+        Time.timeScale = 1;
         instance = this;
         Canvas canvas = GetComponentInChildren<Canvas>().rootCanvas;
         canvas.worldCamera = Camera.main;
@@ -738,7 +739,7 @@ public class D3GUIManager : MonoBehaviour
     }
 
 
-    private void AppearWindow(GameObject window)
+	private void AppearWindow(GameObject window)
 	{
 		if (window == null)
 		{
@@ -751,7 +752,7 @@ public class D3GUIManager : MonoBehaviour
 		{
 			return;
 		}
-
+        anim.updateMode = AnimatorUpdateMode.UnscaledTime;
 		anim.SetTrigger(_appearTrigger);
 	}
 
@@ -768,6 +769,7 @@ public class D3GUIManager : MonoBehaviour
 		{
 			return;
 		}
+        anim.updateMode = AnimatorUpdateMode.UnscaledTime;
 		anim.SetTrigger(_disappearTrigger);
 	}
 
@@ -1126,16 +1128,19 @@ public class D3GUIManager : MonoBehaviour
                 }
             }
 
+            Time.timeScale = 1;
             SceneManager.LoadScene(D3GameAttribute.gameAttribute.SceneTitleToload);
 
         }
         else
         {
+            Time.timeScale = 1;
             SceneManager.LoadScene(D3GameAttribute.gameAttribute.SceneTitleToload);
         }
 
 #endif
 #if !UNITY_ADS
+           Time.timeScale = 1;
            SceneManager.LoadScene(D3GameAttribute.gameAttribute.SceneTitleToload);
 #endif
     }
@@ -1174,6 +1179,7 @@ public class D3GUIManager : MonoBehaviour
             }
 
             PauseBestScore.text = TextBestScore + D3GameAttribute.gameAttribute.BestScore;
+             Time.timeScale = 0;
 		}
 	}
 
@@ -1209,6 +1215,7 @@ public class D3GUIManager : MonoBehaviour
         
 		PauseGui.SetActive(false);
 		DisappearWindow(PauseGui);
+        Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
@@ -1226,6 +1233,7 @@ public class D3GUIManager : MonoBehaviour
 		InGameGui.SetActive(true);
 		SettingsGUI.SetActive(false);
 		AppearWindow(InGameGui);
+        Time.timeScale = 1;
 	}
 
 	//exit button in summary screen
@@ -1244,16 +1252,19 @@ public class D3GUIManager : MonoBehaviour
 
                 }
             }
+            Time.timeScale = 1;
             SceneManager.LoadScene(D3GameAttribute.gameAttribute.SceneTitleToload);
 
         }
         else
         {
+            Time.timeScale = 1;
             SceneManager.LoadScene(D3GameAttribute.gameAttribute.SceneTitleToload);
         }
 
 #endif
 #if !UNITY_ADS
+           Time.timeScale = 1;
            SceneManager.LoadScene(D3GameAttribute.gameAttribute.SceneTitleToload);
 #endif
     }
@@ -1356,10 +1367,15 @@ public class D3GUIManager : MonoBehaviour
             D3GameData.SaveCoin(NewScore);
             InGameGui.SetActive(false);
             PauseGui.SetActive(false);
-            GameOverGui.SetActive(false);
             HeroGui.SetActive(false);
             WinGameGui.SetActive(true);
             SettingsGUI.SetActive(false);
+
+            if (StartWinON1 != null && StartWinON1.GetComponent<Animator>()) StartWinON1.GetComponent<Animator>().updateMode = AnimatorUpdateMode.UnscaledTime;
+            if (StartWinON2 != null && StartWinON2.GetComponent<Animator>()) StartWinON2.GetComponent<Animator>().updateMode = AnimatorUpdateMode.UnscaledTime;
+            if (StartWinON3 != null && StartWinON3.GetComponent<Animator>()) StartWinON3.GetComponent<Animator>().updateMode = AnimatorUpdateMode.UnscaledTime;
+
+            Time.timeScale = 0;
 
 
 
@@ -1546,6 +1562,7 @@ public class D3GUIManager : MonoBehaviour
         HeroGui.SetActive(false);
         SettingsGUI.SetActive(false);
 		AppearWindow(GameOverGui);
+        Time.timeScale = 0;
 #if UNITY_ADS
         if (D3GameController.instace.EnableInterstitialADSOnGameOver)
         {
@@ -1776,6 +1793,7 @@ public class D3GUIManager : MonoBehaviour
 
 	public void Revival()
 	{
+        Time.timeScale = 1;
         Fade_In();
         if (D3Controller.instace)
         {
@@ -1825,6 +1843,8 @@ public class D3GUIManager : MonoBehaviour
             i -= 0.01f;
             yield return new WaitForSeconds(TimeFade);
         }
+        Time.timeScale = 1;
+
         PanelFade.GetComponent<Image>().enabled = false;
         PanelFade.SetActive(false);
 		if (D3Controller.instace)
