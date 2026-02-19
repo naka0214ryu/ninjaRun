@@ -588,6 +588,14 @@ public class D3Controller : MonoBehaviour {
         {
             transform.position = D3GameController.instace.posStart;
         }
+
+        // Reset Physics Bones
+        var physicsBones = GetComponentsInChildren<NinjaRun.Physics.SimplePhysicsBone>();
+        foreach (var pb in physicsBones)
+        {
+            pb.ResetPhysics();
+        }
+
 		LoadData();
         // Reset speed immediately to avoid transition
         if (D3GameAttribute.gameAttribute != null)
