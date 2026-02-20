@@ -12,6 +12,9 @@ public class EnemyController : MonoBehaviour
     public bool isTriggered = false; // Trigger範囲内か
     public bool isTooClose = false;  // プレイヤーに近すぎるか
 
+    [Tooltip("ドロップするアイテムのプレハブをここに設定します")]
+    public GameObject[] dropItems;
+
     void Start()
     {
         lastPosition = transform.position;
@@ -76,6 +79,14 @@ public class EnemyController : MonoBehaviour
 
             if (hp <= 0)
             {
+                // アイテムドロップ処理 (1/3の確率)
+                if (dropItems != null && dropItems.Length > 0 && Random.Range(0, 3) == 0)
+                {
+                    Debug.Log("drop");
+                    int index = Random.Range(0, dropItems.Length);
+                    Instantiate(dropItems[index], transform.position, Quaternion.identity);
+                }
+
                 // コライダーを無効化（当たり判定を消す）
                 var col = GetComponent<Collider>();
                 if (col != null) col.enabled = false;
