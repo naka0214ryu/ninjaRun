@@ -84,7 +84,14 @@ public class EnemyController : MonoBehaviour
                 {
                     Debug.Log("drop");
                     int index = Random.Range(0, dropItems.Length);
-                    Instantiate(dropItems[index], transform.position, Quaternion.identity);
+                    GameObject droppedItem = Instantiate(dropItems[index], transform.position, Quaternion.identity);
+                    
+                    // ドロップしたアイテムをアクティブにする
+                    D3Item itemScript = droppedItem.GetComponent<D3Item>();
+                    if (itemScript != null)
+                    {
+                        itemScript.itemActive = true;
+                    }
                 }
 
                 // コライダーを無効化（当たり判定を消す）
