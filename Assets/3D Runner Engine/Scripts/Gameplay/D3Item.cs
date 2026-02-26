@@ -153,7 +153,7 @@ public class D3Item : MonoBehaviour {
                 D3SoundManager.instance.PlayingSound("HitOBJ");
             }else if (typeItem == TypeItem.Demo2Enemy)
             {
-                HitObstacle();
+                HideObj();
                 D3SoundManager.instance.PlayingSound("HitOBJ");
             }
         }

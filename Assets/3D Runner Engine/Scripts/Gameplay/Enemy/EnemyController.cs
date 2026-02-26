@@ -61,6 +61,43 @@ public class EnemyController : MonoBehaviour
         isTooClose = tooClose;
     }
 
+    // 敵を削除する
+    private void DeleteEnemy()
+    {
+        // アイテムドロップ処理
+        DropItem();
+
+        // コライダーを無効化（当たり判定を消す）
+        var col = GetComponent<Collider>();
+        if (col != null) col.enabled = false;
+
+        // 全ての子要素のレンダラーを無効化（見た目を消す）
+        var renderers = GetComponentsInChildren<Renderer>();
+        foreach (var r in renderers)
+        {
+            r.enabled = false;
+        }
+    }
+
+    // アイテムドロップ処理
+    private void DropItem()
+    {
+        // アイテムドロップ処理 (1/3の確率)
+        if (dropItems != null && dropItems.Length > 0 && Random.Range(0, 3) == 0)
+        {
+            Debug.Log("drop");
+            int index = Random.Range(0, dropItems.Length);
+            GameObject droppedItem = Instantiate(dropItems[index], transform.position, Quaternion.identity);
+
+            // ドロップしたアイテムをアクティブにする
+            D3Item itemScript = droppedItem.GetComponent<D3Item>();
+            if (itemScript != null)
+            {
+                itemScript.itemActive = true;
+            }
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("EnemyStartUp"))
@@ -77,34 +114,28 @@ public class EnemyController : MonoBehaviour
             // 弾を削除
             Destroy(other.gameObject);
 
+            // 敵HP0
             if (hp <= 0)
             {
-                // アイテムドロップ処理 (1/3の確率)
-                if (dropItems != null && dropItems.Length > 0 && Random.Range(0, 3) == 0)
-                {
-                    Debug.Log("drop");
-                    int index = Random.Range(0, dropItems.Length);
-                    GameObject droppedItem = Instantiate(dropItems[index], transform.position, Quaternion.identity);
-                    
-                    // ドロップしたアイテムをアクティブにする
-                    D3Item itemScript = droppedItem.GetComponent<D3Item>();
-                    if (itemScript != null)
-                    {
-                        itemScript.itemActive = true;
-                    }
-                }
+                DeleteEnemy();
+            }
+        }
+        else if (other.CompareTag("Player"))
+        {
+            hp = 0;
 
-                // コライダーを無効化（当たり判定を消す）
-                var col = GetComponent<Collider>();
-                if (col != null) col.enabled = false;
-
-                // 全ての子要素のレンダラーを無効化（見た目を消す）
-                var renderers = GetComponentsInChildren<Renderer>();
-                foreach (var r in renderers)
+            // プレイヤーが直接ぶつかってきた場合
+            // D3Item.ItemGet(NormalEnemy)で処理されるが、ここでAttackアニメーションを再生する
+            if (D3Controller.instace != null)
+            {
+                var animManager = D3Controller.instace.GetComponent<D3AnimationManager>();
+                if (animManager != null && animManager.m_Animator != null)
                 {
-                    r.enabled = false;
+                    animManager.m_Animator.PlayInFixedTime("Attack");
                 }
             }
+
+            DeleteEnemy();
         }
     }
 
