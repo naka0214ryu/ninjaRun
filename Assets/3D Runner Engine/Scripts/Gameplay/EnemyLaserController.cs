@@ -5,46 +5,51 @@ public class EnemyLaserController : MonoBehaviour
 {
     private GameObject trigger;
     private GameObject laser;
+    private Collider laserTrigger;
     [Header("Settings")]
-    [Tooltip("äºˆå‘Šç·šã‹ã‚‰ãƒ¬ãƒ¼ã‚¶ãƒ¼ç™ºå°„ã¾ã§ã®æ™‚é–“")]
+    [Tooltip("—\ü‚©‚çƒŒ[ƒU[”­Ë‚Ü‚Å‚ÌŠÔ")]
     [SerializeField] private float preparationTime = 1.5f;
-    [Tooltip("ãƒ¬ãƒ¼ã‚¶ãƒ¼ã®ç…§å°„æ™‚é–“ï¼ˆãƒ€ãƒ¡ãƒ¼ã‚¸åˆ¤å®šãŒã‚ã‚‹æ™‚é–“ï¼‰")]
+    [Tooltip("ƒŒ[ƒU[‚ÌÆËŠÔiƒ_ƒ[ƒW”»’è‚ª‚ ‚éŠÔj")]
     [SerializeField] private float laserDuration = 3.0f;
-    [Tooltip("ãƒ¬ãƒ¼ã‚¶ãƒ¼ãŒæ¶ˆãˆã‚‹éš›ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³æ™‚é–“")]
+    [Tooltip("ƒŒ[ƒU[‚ªÁ‚¦‚éÛ‚ÌƒAƒjƒ[ƒVƒ‡ƒ“ŠÔ")]
     [SerializeField] private float shrinkDuration = 0.2f;
 
-    [Tooltip("äºˆå‘Šç·šæ™‚ã®XZã‚¹ã‚±ãƒ¼ãƒ«")]
+    [Tooltip("—\ü‚ÌXZƒXƒP[ƒ‹")]
     [SerializeField] private float warningScaleXZ = 0.1f;
-    [Tooltip("ç™ºå°„æ™‚ã®XZã‚¹ã‚±ãƒ¼ãƒ«")]
+    [Tooltip("”­Ë‚ÌXZƒXƒP[ƒ‹")]
     [SerializeField] private float activeScaleXZ = 1.0f;
 
     private void Awake()
     {
+        trigger = transform.Find("Trigger").gameObject;
+        laser = transform.Find("Cylinder").gameObject;
+        laserTrigger = trigger.GetComponent<Collider>();
+        
         ResetLaser();
     }
 
     /// <summary>
-    /// ãƒ¬ãƒ¼ã‚¶ãƒ¼ã®åˆæœŸçŠ¶æ…‹ï¼ˆéè¡¨ç¤ºãƒ»éåˆ¤å®šï¼‰ã«ãƒªã‚»ãƒƒãƒˆã™ã‚‹
+    /// ƒŒ[ƒU[‚Ì‰Šúó‘Ôi”ñ•\¦E”ñ”»’èj‚ÉƒŠƒZƒbƒg‚·‚é
     /// </summary>
     public void ResetLaser()
     {
-        if (laserTransform != null)
+        if (laser != null)
         {
-            Vector3 initScale = laserTransform.localScale;
+            Vector3 initScale = laser.transform.localScale;
             initScale.x = 0f;
             initScale.z = 0f;
-            laserTransform.localScale = initScale;
-            laserTransform.gameObject.SetActive(false); // æœ€åˆã¯éè¡¨ç¤º
+            laser.transform.localScale = initScale;
+            laser.gameObject.SetActive(false); // Å‰‚Í”ñ•\¦
         }
 
         if (trigger != null)
         {
-            trigger.enabled = false;
+            laserTrigger.enabled = false;
         }
     }
 
     /// <summary>
-    /// ã‚¿ã‚¤ãƒŸãƒ³ã‚°ãŒæ¥ãŸã‚‰å¤–éƒ¨ã‹ã‚‰å‘¼ã°ã‚Œã‚‹ãƒ¬ãƒ¼ã‚¶ãƒ¼æ”»æ’ƒé–‹å§‹ãƒ¡ã‚½ãƒƒãƒ‰
+    /// ƒ^ƒCƒ~ƒ“ƒO‚ª—ˆ‚½‚çŠO•”‚©‚çŒÄ‚Î‚ê‚éƒŒ[ƒU[UŒ‚ŠJnƒƒ\ƒbƒh
     /// </summary>
     public void FireLaser()
     {
@@ -53,44 +58,44 @@ public class EnemyLaserController : MonoBehaviour
 
     private IEnumerator LaserSequenceCoroutine()
     {
-        if (laserTransform == null)
+        if (laser == null)
         {
-            Debug.LogWarning("LaserTransformãŒè¨­å®šã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚");
+            Debug.LogWarning("LaserTransform‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB");
             yield break;
         }
 
-        // 1. äºˆå‘Šç·šçŠ¶æ…‹ (éè¡¨ç¤ºã‹ã‚‰è¡¨ç¤ºã¸ã€XZã‚¹ã‚±ãƒ¼ãƒ«ãŒå°ã•ã„çŠ¶æ…‹)
-        laserTransform.gameObject.SetActive(true);
-        Vector3 warningScale = laserTransform.localScale;
+        // 1. —\üó‘Ô (”ñ•\¦‚©‚ç•\¦‚ÖAXZƒXƒP[ƒ‹‚ª¬‚³‚¢ó‘Ô)
+        laser.gameObject.SetActive(true);
+        Vector3 warningScale = laser.transform.localScale;
         warningScale.x = warningScaleXZ;
         warningScale.z = warningScaleXZ;
-        laserTransform.localScale = warningScale;
+        laser.transform.localScale = warningScale;
 
-        // 1.5ç§’å¾…æ©Ÿ
+        // 1.5•b‘Ò‹@
         yield return new WaitForSeconds(preparationTime);
 
-        // 2. ãƒ¬ãƒ¼ã‚¶ãƒ¼çŠ¶æ…‹ (TriggerãŒONã€XZã‚¹ã‚±ãƒ¼ãƒ«ãŒ1)
-        Vector3 activeScale = laserTransform.localScale;
+        // 2. ƒŒ[ƒU[ó‘Ô (Trigger‚ªONAXZƒXƒP[ƒ‹‚ª1)
+        Vector3 activeScale = laser.transform.localScale;
         activeScale.x = activeScaleXZ;
         activeScale.z = activeScaleXZ;
-        laserTransform.localScale = activeScale;
+        laser.transform.localScale = activeScale;
 
-        if (laserCollider != null)
+        if (trigger != null)
         {
-            laserCollider.enabled = true; // Triggerã‚’ONã«ã™ã‚‹
+            laserTrigger.enabled = true; // Trigger‚ğON‚É‚·‚é
         }
 
-        // 3ç§’å¾…æ©Ÿ
+        // 3•b‘Ò‹@
         yield return new WaitForSeconds(laserDuration);
 
-        // 3. çµ‚äº†å‡¦ç†: XZã‚¹ã‚±ãƒ¼ãƒ«ãŒæ€¥æ¿€ã«å°ã•ããªã‚Šæ¶ˆãˆã‚‹
-        if (laserCollider != null)
+        // 3. I—¹ˆ—: XZƒXƒP[ƒ‹‚ª‹}Œƒ‚É¬‚³‚­‚È‚èÁ‚¦‚é
+        if (laserTrigger != null)
         {
-            laserCollider.enabled = false; // æ”»æ’ƒåˆ¤å®šã‚’ã™ãã«æ¶ˆã™
+            laserTrigger.enabled = false; // UŒ‚”»’è‚ğ‚·‚®‚ÉÁ‚·
         }
 
         float timeElapsed = 0f;
-        Vector3 currentScale = laserTransform.localScale;
+        Vector3 currentScale = laser.transform.localScale;
         Vector3 targetScale = currentScale;
         targetScale.x = 0f;
         targetScale.z = 0f;
@@ -99,15 +104,15 @@ public class EnemyLaserController : MonoBehaviour
         {
             timeElapsed += Time.deltaTime;
             float t = timeElapsed / shrinkDuration;
-            laserTransform.localScale = Vector3.Lerp(currentScale, targetScale, t);
+            laser.transform.localScale = Vector3.Lerp(currentScale, targetScale, t);
             yield return null;
         }
 
-        // å®Œå…¨ã«ã‚¹ã‚±ãƒ¼ãƒ«ã‚’0ã«ã—ã¦ã‹ã‚‰éè¡¨ç¤º
-        laserTransform.localScale = targetScale;
-        laserTransform.gameObject.SetActive(false);
+        // Š®‘S‚ÉƒXƒP[ƒ‹‚ğ0‚É‚µ‚Ä‚©‚ç”ñ•\¦
+        laser.transform.localScale = targetScale;
+        laser.transform.gameObject.SetActive(false);
 
-        // ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆè‡ªèº«ã‚’ç ´æ£„ã™ã‚‹å ´åˆ:
+        // ƒIƒuƒWƒFƒNƒg©g‚ğ”jŠü‚·‚éê‡:
         // Destroy(gameObject);
     }
 }
