@@ -18,7 +18,22 @@ public class D3Floor : MonoBehaviour
             FloorSpecial.SetActive(false);
         }
         
-        
+    }
+
+    public void SetVisualScaleZ(float scaleZ)
+    {
+        if (FloorDefault != null)
+        {
+            Vector3 s = FloorDefault.transform.localScale;
+            s.z = scaleZ;
+            FloorDefault.transform.localScale = s;
+        }
+        if (FloorSpecial != null)
+        {
+            Vector3 s = FloorSpecial.transform.localScale;
+            s.z = scaleZ;
+            FloorSpecial.transform.localScale = s;
+        }
     }
 
 

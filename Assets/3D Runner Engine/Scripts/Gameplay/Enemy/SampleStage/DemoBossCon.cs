@@ -168,12 +168,12 @@ public class DemoBossCon : MonoBehaviour
             // 時計回り (CW)
             Quaternion rotCW = Quaternion.Euler(0, currentAngle, 0);
             GameObject bullet = Instantiate(bulletPrefab2, basePos, rotCW);
-            bullet.GetComponent<EnemyBulletController>().speed = 14f; // 速度調整
+            bullet.GetComponent<EnemyBulletController>().speed = 20f; // 速度調整
 
             // 逆時計回り (CCW) - 角度を反転、あるいは位相をずらす
             Quaternion rotCCW = Quaternion.Euler(0, -currentAngle, 0);
             GameObject Rebullet = Instantiate(bulletPrefab2, basePos, rotCCW);
-            Rebullet.GetComponent<EnemyBulletController>().speed = 14f; // 速度調整
+            Rebullet.GetComponent<EnemyBulletController>().speed = 20f; // 速度調整
         }
     }
 }

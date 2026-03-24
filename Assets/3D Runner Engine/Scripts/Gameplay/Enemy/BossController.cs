@@ -19,6 +19,11 @@ public class BossController : MonoBehaviour
     private float moveTimer;
     private float slowSpeed;  // 減速速度
 
+    public float MinDistance = 20f;  // 最短距離間
+    public float MaxDistance = 40f;  // 最長距離間
+    public float BaseSpeedRatio = 0.9f;  // 距離内での速度比率
+    public float FastSpeedRatio = 1.2f;  // 近づきすぎた時の加速比率
+
     void Start()
     {
         if (D3GameController.instace && D3GameController.instace.Player)
@@ -42,10 +47,6 @@ public class BossController : MonoBehaviour
         }
     }
 
-    public float MinDistance = 20f;  // 最短距離間
-    public float MaxDistance = 40f;  // 最長距離間
-    public float BaseSpeedRatio = 0.9f;  // 距離内での速度比率
-
     void Update()
     {
         if (playerTransform == null)
@@ -64,7 +65,7 @@ public class BossController : MonoBehaviour
         if (currentDistance <= MinDistance)
         {
             // 近すぎ！加速
-            bossSpeed = playerSpeed;
+            bossSpeed = playerSpeed * FastSpeedRatio;
         }
         else if (currentDistance >= MaxDistance)
         {

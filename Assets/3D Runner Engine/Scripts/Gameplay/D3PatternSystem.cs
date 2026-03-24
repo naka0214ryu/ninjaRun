@@ -41,6 +41,10 @@ public class D3PatternSystem : MonoBehaviour {
     public List<GameObject> item_Pref = new List<GameObject>();
     private List<int> disabledItemIndices = new List<int>();
 
+    [Header("Placement Intervals")]
+    public float itemZInterval = 1f;
+    public float buildingZInterval = 8f;
+
     public bool ChangueSkybox;
     public Material SkyBoxForDefaultPatternSystem;
     bool DefaultInUse;
@@ -138,6 +142,7 @@ public class D3PatternSystem : MonoBehaviour {
     private List<GameObject> item_ObjRocket = new List<GameObject>();
     private SetFloatItemType itemTypeMaxRocket;
     private int randomItemRocket;
+    private int itemSpawnSkipCounter = 0;
     private int currentPatternGroupBaseIndex = -1;
     private int lastPatternGroupBaseIndex = -1;
     private int patternsPlayedInGroup = 1;
@@ -145,7 +150,9 @@ public class D3PatternSystem : MonoBehaviour {
     public int maxPatternGroups = 5;
     private int generatedGroupCount = 0;
     private int floorsPassedAfterMax = 0;
-    private const int PatternGroupSize = 2;
+    public int PatternGroupSize = 2;
+    private int floorItemSkipCounter = 0;
+    public float accumulatedItemZOffset = 0f;
 
     #endregion
 
@@ -276,14 +283,14 @@ public class D3PatternSystem : MonoBehaviour {
 		if (defaultPosBuilding_Left.Count <= 0) {
 			Vector3 pos = new Vector3(-3,0,16);
 			for(int i = 0; i < 4; i++){
-				defaultPosBuilding_Left.Add(new Vector3(pos.x,pos.y,pos.z-(i*8)));
+				defaultPosBuilding_Left.Add(new Vector3(pos.x,pos.y,pos.z-(i*buildingZInterval)));
 			}
 		}
 
 		if(defaultPosBuilding_Right.Count <= 0){
 			Vector3 pos = new Vector3(3,0,16);
 			for(int i = 0; i < 4; i++){
-				defaultPosBuilding_Right.Add(new Vector3(pos.x,pos.y,pos.z-(i*8)));
+				defaultPosBuilding_Right.Add(new Vector3(pos.x,pos.y,pos.z-(i*buildingZInterval)));
 			}
 		}
         //-------
@@ -294,7 +301,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(-3, 0, 16);
             for (int i = 0; i < 4; i++)
             {
-                defaultPosBuildingSpecial_Left.Add(new Vector3(pos.x, pos.y, pos.z - (i * 8)));
+                defaultPosBuildingSpecial_Left.Add(new Vector3(pos.x, pos.y, pos.z - (i * buildingZInterval)));
             }
         }
 
@@ -303,7 +310,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(3, 0, 16);
             for (int i = 0; i < 4; i++)
             {
-                defaultPosBuildingSpecial_Right.Add(new Vector3(pos.x, pos.y, pos.z - (i * 8)));
+                defaultPosBuildingSpecial_Right.Add(new Vector3(pos.x, pos.y, pos.z - (i * buildingZInterval)));
             }
         }
         //-------
@@ -312,7 +319,7 @@ public class D3PatternSystem : MonoBehaviour {
         if (defaultPosItem_Left.Count <= 0){
 			Vector3 pos = new Vector3(-1.8f,0,15);
 			for(int i = 0; i < 31; i++){
-				defaultPosItem_Left.Add(new Vector3(pos.x,pos.y,pos.z-i));
+				defaultPosItem_Left.Add(new Vector3(pos.x,pos.y,pos.z-(i*itemZInterval)));
 			}
 		}
 
@@ -320,14 +327,14 @@ public class D3PatternSystem : MonoBehaviour {
 		if(defaultPosItem_Middle.Count <= 0){
 			Vector3 pos = new Vector3(0,0,15);
 			for(int i = 0; i < 31; i++){
-				defaultPosItem_Middle.Add(new Vector3(pos.x, pos.y, pos.z-i));
+				defaultPosItem_Middle.Add(new Vector3(pos.x, pos.y, pos.z-(i*itemZInterval)));
 			}
 		}
 
 		if(defaultPosItem_Right.Count <= 0){
 			Vector3 pos = new Vector3(1.8f,0,15);
 			for(int i = 0; i < 31; i++){
-				defaultPosItem_Right.Add(new Vector3(pos.x, pos.y, pos.z-i));
+				defaultPosItem_Right.Add(new Vector3(pos.x, pos.y, pos.z-(i*itemZInterval)));
 			}
 		}
         //-----------
@@ -339,7 +346,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(-1.8f, 0, 15);
             for (int i = 0; i < 31; i++)
             {
-                defaultPosItem_LeftRocket.Add(new Vector3(pos.x, pos.y+PositionYItemRocket, pos.z - i));
+                defaultPosItem_LeftRocket.Add(new Vector3(pos.x, pos.y+PositionYItemRocket, pos.z - (i * itemZInterval)));
             }
         }
 
@@ -349,7 +356,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(0, 0, 15);
             for (int i = 0; i < 31; i++)
             {
-                defaultPosItem_MiddleRocket.Add(new Vector3(pos.x, pos.y+PositionYItemRocket, pos.z - i));
+                defaultPosItem_MiddleRocket.Add(new Vector3(pos.x, pos.y+PositionYItemRocket, pos.z - (i * itemZInterval)));
             }
         }
 
@@ -358,7 +365,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(1.8f, 0, 15);
             for (int i = 0; i < 31; i++)
             {
-                defaultPosItem_RightRocket.Add(new Vector3(pos.x, pos.y + PositionYItemRocket, pos.z - i));
+                defaultPosItem_RightRocket.Add(new Vector3(pos.x, pos.y + PositionYItemRocket, pos.z - (i * itemZInterval)));
             }
         }
         //-----------
@@ -369,7 +376,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(-1.8f, 0, 15);
             for (int i = 0; i < 31; i++)
             {
-                defaultPosItem_LeftSpecial.Add(new Vector3(pos.x, pos.y, pos.z - i));
+                defaultPosItem_LeftSpecial.Add(new Vector3(pos.x, pos.y, pos.z - (i * itemZInterval)));
             }
         }
 
@@ -379,7 +386,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(0, 0, 15);
             for (int i = 0; i < 31; i++)
             {
-                defaultPosItem_MiddleSpecial.Add(new Vector3(pos.x, pos.y, pos.z - i));
+                defaultPosItem_MiddleSpecial.Add(new Vector3(pos.x, pos.y, pos.z - (i * itemZInterval)));
             }
         }
 
@@ -388,7 +395,7 @@ public class D3PatternSystem : MonoBehaviour {
             Vector3 pos = new Vector3(1.8f, 0, 15);
             for (int i = 0; i < 31; i++)
             {
-                defaultPosItem_RightSpecial.Add(new Vector3(pos.x, pos.y, pos.z - i));
+                defaultPosItem_RightSpecial.Add(new Vector3(pos.x, pos.y, pos.z - (i * itemZInterval)));
             }
         }
         //-----------
@@ -422,7 +429,24 @@ public class D3PatternSystem : MonoBehaviour {
     }
 
 	void Start(){
-		
+        floorItemSkipCounter = Mathf.CeilToInt((66f + 30f * itemZInterval) / 32f);
+        defaultPosBuilding_Left.Clear();
+        defaultPosBuilding_Right.Clear();
+        defaultPosBuildingSpecial_Left.Clear();
+        defaultPosBuildingSpecial_Right.Clear();
+
+        defaultPosItem_Left.Clear();
+        defaultPosItem_Middle.Clear();
+        defaultPosItem_Right.Clear();
+
+        defaultPosItem_LeftRocket.Clear();
+        defaultPosItem_MiddleRocket.Clear();
+        defaultPosItem_RightRocket.Clear();
+
+        defaultPosItem_LeftSpecial.Clear();
+        defaultPosItem_MiddleSpecial.Clear();
+        defaultPosItem_RightSpecial.Clear();
+
         // 変数の初期設定（デフォルト位置など）
         SettingVariableFirst();
         instance = this;
@@ -1669,30 +1693,46 @@ public class D3PatternSystem : MonoBehaviour {
             buildingAttempts++;
         } while (patternBuildingSpecial.Count > 1 && randomPatternbuildingSpecial == lastRandomPatternSpecial && buildingAttempts < 10);
         lastRandomPatternSpecial = randomPatternbuildingSpecial;
-        if (patternItem.Count > 0)
+        
+        floorItemSkipCounter--;
+        bool shouldSpawnItems = false;
+        float nextAccumulatedOffset = accumulatedItemZOffset;
+        if (floorItemSkipCounter <= 0)
         {
-            if (patternsPlayedInGroup >= PatternGroupSize)
-            {
-                int maxGroups = (patternItem.Count + PatternGroupSize - 1) / PatternGroupSize;
-                int newGroupIndex;
-                int attempts = 0;
-                do
-                {
-                    newGroupIndex = Random.Range(0, maxGroups) * PatternGroupSize;
-                    attempts++;
-                } while (maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
-                
-                currentPatternGroupBaseIndex = newGroupIndex;
-                lastPatternGroupBaseIndex = currentPatternGroupBaseIndex;
-
-                patternsPlayedInGroup = 0;
-                generatedGroupCount++; 
+            int neededFloors = Mathf.CeilToInt((31f * itemZInterval) / 32f);
+            nextAccumulatedOffset = accumulatedItemZOffset - ((neededFloors * 32f) - (31f * itemZInterval));
+            while (nextAccumulatedOffset <= -32f) {
+                neededFloors -= 1;
+                nextAccumulatedOffset += 32f;
             }
-            randomItem = currentPatternGroupBaseIndex + patternsPlayedInGroup;
-            patternsPlayedInGroup++;
-            if (randomItem >= patternItem.Count) randomItem = 0;
+            floorItemSkipCounter = neededFloors;
+            shouldSpawnItems = true;
+
+            if (patternItem.Count > 0)
+            {
+                if (patternsPlayedInGroup >= PatternGroupSize)
+                {
+                    int maxGroups = (patternItem.Count + PatternGroupSize - 1) / PatternGroupSize;
+                    int newGroupIndex;
+                    int attempts = 0;
+                    do
+                    {
+                        newGroupIndex = Random.Range(0, maxGroups) * PatternGroupSize;
+                        attempts++;
+                    } while (maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
+                    
+                    currentPatternGroupBaseIndex = newGroupIndex;
+                    lastPatternGroupBaseIndex = currentPatternGroupBaseIndex;
+
+                    patternsPlayedInGroup = 0;
+                    generatedGroupCount++; 
+                }
+                randomItem = currentPatternGroupBaseIndex + patternsPlayedInGroup;
+                patternsPlayedInGroup++;
+                if (randomItem >= patternItem.Count) randomItem = 0;
+            }
+            randomItemRocket = Random.Range(0, patternItemRocket.Count);
         }
-		randomItemRocket = Random.Range(0, patternItemRocket.Count);
 
         while (i < building_Script.Count)
         {
@@ -1729,12 +1769,17 @@ public class D3PatternSystem : MonoBehaviour {
             i++;
         }
 
-        if (generatedGroupCount < maxPatternGroups)
+        if (shouldSpawnItems)
         {
-            i = 0;
-            CheckTypeItemFormAdd(qFloor, i);
+            if (generatedGroupCount < maxPatternGroups)
+            {
+                i = 0;
+                CheckTypeItemFormAdd(qFloor, i);
+            }
+            accumulatedItemZOffset = nextAccumulatedOffset;
         }
-        else
+        
+        if (generatedGroupCount >= maxPatternGroups)
         {
             floorsPassedAfterMax++;
             if (floorsPassedAfterMax >= queneFloor.Count)
@@ -1779,6 +1824,8 @@ public class D3PatternSystem : MonoBehaviour {
     }
 	public void Reseted(){
             FirstFloor = true;
+            floorItemSkipCounter = Mathf.CeilToInt((66f + 30f * itemZInterval) / 32f);
+            accumulatedItemZOffset = 0f;
 			Vector3 pos = Vector3.zero;
 			nextPosFloor = 32;
 			pos.z += nextPosFloor;
@@ -1884,7 +1931,7 @@ public class D3PatternSystem : MonoBehaviour {
                 i = 0;
             y++;
 			}
-			posFloorLast.z = 32;
+			posFloorLast.z = nextPosFloor;
 		StopAllCoroutines();
 		StartCoroutine(SetPosStarter());
 	}
@@ -1909,34 +1956,50 @@ public class D3PatternSystem : MonoBehaviour {
             buildingAttempts++;
         } while (patternBuildingSpecial.Count > 1 && randomPatternbuildingSpecial == lastRandomPatternSpecial && buildingAttempts < 10);
         lastRandomPatternSpecial = randomPatternbuildingSpecial;
-        if (patternItem.Count > 0)
+
+        floorItemSkipCounter--;
+        bool shouldSpawnItems = false;
+        float nextAccumulatedOffset = accumulatedItemZOffset;
+        if (floorItemSkipCounter <= 0)
         {
-            // First time initialization or end of group
-            if (currentPatternGroupBaseIndex == -1 || patternsPlayedInGroup >= PatternGroupSize)
-            {
-                int maxGroups = (patternItem.Count + PatternGroupSize - 1) / PatternGroupSize;
-                int newGroupIndex;
-                int attempts = 0;
-                
-                // If it's the very first run (currentPatternGroupBaseIndex == -1), just pick any group
-                // If it's a subsequent run, try to avoid the same group twice
-                do
-                {
-                    newGroupIndex = Random.Range(0, maxGroups) * PatternGroupSize;
-                    attempts++;
-                } while (currentPatternGroupBaseIndex != -1 && maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
-
-                currentPatternGroupBaseIndex = newGroupIndex;
-                lastPatternGroupBaseIndex = currentPatternGroupBaseIndex;
-
-                patternsPlayedInGroup = 0;
-                generatedGroupCount++;
+            int neededFloors = Mathf.CeilToInt((31f * itemZInterval) / 32f);
+            nextAccumulatedOffset = accumulatedItemZOffset - ((neededFloors * 32f) - (31f * itemZInterval));
+            while (nextAccumulatedOffset <= -32f) {
+                neededFloors -= 1;
+                nextAccumulatedOffset += 32f;
             }
-            randomItem = currentPatternGroupBaseIndex + patternsPlayedInGroup;
-            patternsPlayedInGroup++;
-            if (randomItem >= patternItem.Count) randomItem = 0;
+            floorItemSkipCounter = neededFloors;
+            shouldSpawnItems = true;
+
+            if (patternItem.Count > 0)
+            {
+                // First time initialization or end of group
+                if (currentPatternGroupBaseIndex == -1 || patternsPlayedInGroup >= PatternGroupSize)
+                {
+                    int maxGroups = (patternItem.Count + PatternGroupSize - 1) / PatternGroupSize;
+                    int newGroupIndex;
+                    int attempts = 0;
+                    
+                    // If it's the very first run (currentPatternGroupBaseIndex == -1), just pick any group
+                    // If it's a subsequent run, try to avoid the same group twice
+                    do
+                    {
+                        newGroupIndex = Random.Range(0, maxGroups) * PatternGroupSize;
+                        attempts++;
+                    } while (currentPatternGroupBaseIndex != -1 && maxGroups > 1 && newGroupIndex == lastPatternGroupBaseIndex && attempts < 10);
+
+                    currentPatternGroupBaseIndex = newGroupIndex;
+                    lastPatternGroupBaseIndex = currentPatternGroupBaseIndex;
+
+                    patternsPlayedInGroup = 0;
+                    generatedGroupCount++;
+                }
+                randomItem = currentPatternGroupBaseIndex + patternsPlayedInGroup;
+                patternsPlayedInGroup++;
+                if (randomItem >= patternItem.Count) randomItem = 0;
+            }
+            randomItemRocket = Random.Range(0, patternItemRocket.Count);
         }
-        randomItemRocket = Random.Range(0, patternItemRocket.Count);
         int i = 0;
         while (i < building_Script.Count){
 			int j = 0;
@@ -1971,9 +2034,10 @@ public class D3PatternSystem : MonoBehaviour {
             i++;
         }
         i = 0;
-        if (generatedGroupCount <= maxPatternGroups)
+        if (shouldSpawnItems && generatedGroupCount <= maxPatternGroups)
         {
             CheckTypeItemFormAdd(floor, i);
+            accumulatedItemZOffset = nextAccumulatedOffset;
         }
 	}
 	
@@ -2340,7 +2404,7 @@ public class D3PatternSystem : MonoBehaviour {
 	
 	void SetPosItem_Left_For_Type(int i, int j, int countItem, QueueFloor floor, float height){
 		item_Type_Script[j].itemList[countItem].transform.parent = floor.floorObj.transform;
-		item_Type_Script[j].itemList[countItem].transform.localPosition = new Vector3(defaultPosItem_Left[i].x, defaultPosItem_Left[i].y + height, defaultPosItem_Left[i].z);
+		item_Type_Script[j].itemList[countItem].transform.localPosition = new Vector3(defaultPosItem_Left[i].x, defaultPosItem_Left[i].y + height, defaultPosItem_Left[i].z + accumulatedItemZOffset);
 		item_Type_Script[j].itemList[countItem].itemActive = true;
 		floor.floorItemSlotClass.floor_Slot_Left[i] = true;
 		floor.getItem.Add(item_Type_Script[j].itemList[countItem]);
@@ -2349,7 +2413,7 @@ public class D3PatternSystem : MonoBehaviour {
 
 	void SetPosItem_Middle_For_Type(int i, int j, int countItem, QueueFloor floor, float height){
 		item_Type_Script[j].itemList[countItem].transform.parent = floor.floorObj.transform;
-		item_Type_Script[j].itemList[countItem].transform.localPosition = new Vector3(defaultPosItem_Middle[i].x, defaultPosItem_Middle[i].y + height, defaultPosItem_Middle[i].z);
+		item_Type_Script[j].itemList[countItem].transform.localPosition = new Vector3(defaultPosItem_Middle[i].x, defaultPosItem_Middle[i].y + height, defaultPosItem_Middle[i].z + accumulatedItemZOffset);
 		item_Type_Script[j].itemList[countItem].itemActive = true;
 		floor.floorItemSlotClass.floor_Slot_Middle[i] = true;
 		floor.getItem.Add(item_Type_Script[j].itemList[countItem]);
@@ -2359,7 +2423,7 @@ public class D3PatternSystem : MonoBehaviour {
 	
 	void SetPosItem_Right_For_Type(int i, int j, int countItem, QueueFloor floor, float height){
 		item_Type_Script[j].itemList[countItem].transform.parent = floor.floorObj.transform;
-		item_Type_Script[j].itemList[countItem].transform.localPosition = new Vector3( defaultPosItem_Right[i].x, defaultPosItem_Right[i].y + height, defaultPosItem_Right[i].z);
+		item_Type_Script[j].itemList[countItem].transform.localPosition = new Vector3( defaultPosItem_Right[i].x, defaultPosItem_Right[i].y + height, defaultPosItem_Right[i].z + accumulatedItemZOffset);
 		item_Type_Script[j].itemList[countItem].itemActive = true;
 		floor.floorItemSlotClass.floor_Slot_Right[i] = true;
 		floor.getItem.Add(item_Type_Script[j].itemList[countItem]);
@@ -2393,7 +2457,7 @@ public class D3PatternSystem : MonoBehaviour {
     void SetPosItem_Left_For_TypeRocket(int i, int j, int countItem, QueueFloor floor, float height)
     {
         item_Type_ScriptRocket[j].itemList[countItem].transform.parent = floor.floorObj.transform;
-        item_Type_ScriptRocket[j].itemList[countItem].transform.localPosition = new Vector3(defaultPosItem_LeftRocket[i].x, defaultPosItem_LeftRocket[i].y + height, defaultPosItem_LeftRocket[i].z);
+        item_Type_ScriptRocket[j].itemList[countItem].transform.localPosition = new Vector3(defaultPosItem_LeftRocket[i].x, defaultPosItem_LeftRocket[i].y + height, defaultPosItem_LeftRocket[i].z + accumulatedItemZOffset);
         item_Type_ScriptRocket[j].itemList[countItem].itemActive = true;
         floor.floorItemSlotClassRocket.floor_Slot_Left[i] = true;
         floor.getItemRocket.Add(item_Type_ScriptRocket[j].itemList[countItem]);
