@@ -11,15 +11,21 @@ public class UVAnimation : MonoBehaviour
 
     [SerializeField] private float frameRate = 16f;
 
+    // UVにじみ対策
+    [SerializeField] private float padding = 0.001f;
+
     private Material mat;
 
     private void Start()
     {
         mat = targetRenderer.material;
 
-        // 1マス分だけ表示
-        mat.mainTextureScale =
-            new Vector2(1f / columns, 1f / rows);
+        Vector2 scale = new Vector2(
+            (1f / columns) - padding,
+            (1f / rows) - padding
+        );
+
+        mat.mainTextureScale = scale;
     }
 
     private void Update()
@@ -30,14 +36,15 @@ public class UVAnimation : MonoBehaviour
         int column = frame % columns;
         int row = frame / columns;
 
-        // UVは下から上なので反転
         row = (rows - 1) - row;
 
-        Vector2 offset = new Vector2(
-            column * (1f / columns),
-            row * (1f / rows)
-        );
+        float x =
+            column * (1f / columns) + padding * 0.5f;
 
-        mat.mainTextureOffset = offset;
+        float y =
+            row * (1f / rows) + padding * 0.5f;
+
+        mat.mainTextureOffset =
+            new Vector2(x, y);
     }
 }
