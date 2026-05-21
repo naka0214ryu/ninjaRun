@@ -3,10 +3,9 @@ using System.Collections;
 
 public class DemoBossCon : MonoBehaviour
 {
-
-    public GameObject bulletPrefab;
-    public GameObject bulletPrefab2; // Added for Shoot2
-    public float shootInterval = 1.5f;  // 射撃間隔
+    [SerializeField] private GameObject bulletPrefab;
+    [SerializeField] private GameObject bulletPrefab2; // Added for Shoot2
+    [SerializeField] private float shootInterval = 2f;  // 射撃間隔
     private Transform playerTransform;
     private BossController bossController;
 

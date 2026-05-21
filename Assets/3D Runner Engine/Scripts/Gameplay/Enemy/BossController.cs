@@ -4,25 +4,25 @@ using System.Collections;
 
 public class BossController : MonoBehaviour
 {
-    public List<int> maxHpStep = new List<int>();  // 各ステップの最大HP
+    [SerializeField] private List<int> maxHpStep = new List<int>();  // 各ステップの最大HP
     private int maxStep;
     public int currentStep = 0;
     private int hp;
 
-    public float heightOffset = 0f;  // 浮き
-    public float smoothTime = 0.1f;  // スムーズ時間
-    public float sideRange = 2f;  // 移動幅 
-    public float moveInterval = 2f;  // 移動インターバル
+    [SerializeField] private float heightOffset = 0f;  // 浮き
+    [SerializeField] private float smoothTime = 0.1f;  // スムーズ時間
+    [SerializeField] private float sideRange = 2f;  // 移動幅 
+    [SerializeField] private float moveInterval = 2f;  // 移動インターバル
 
     private Transform playerTransform;
     private float targetX;
     private float moveTimer;
     private float slowSpeed;  // 減速速度
 
-    public float MinDistance = 20f;  // 最短距離間
-    public float MaxDistance = 40f;  // 最長距離間
-    public float BaseSpeedRatio = 0.9f;  // 距離内での速度比率
-    public float FastSpeedRatio = 1.2f;  // 近づきすぎた時の加速比率
+    [SerializeField] private float MinDistance = 20f;  // 最短距離間
+    [SerializeField] private float MaxDistance = 40f;  // 最長距離間
+    [SerializeField] private float BaseSpeedRatio = 0.9f;  // 距離内での速度比率
+    [SerializeField] private float FastSpeedRatio = 1.2f;  // 近づきすぎた時の加速比率
 
     void Start()
     {
