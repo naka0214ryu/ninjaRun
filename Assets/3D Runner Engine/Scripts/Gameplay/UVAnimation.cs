@@ -16,6 +16,8 @@ public class UVAnimation : MonoBehaviour
 
     private Material mat;
 
+    [SerializeField] private bool loop = true;
+
     private void Start()
     {
         mat = targetRenderer.material;
